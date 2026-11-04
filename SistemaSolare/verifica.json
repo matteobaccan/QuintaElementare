@@ -1,0 +1,249 @@
+{
+  "title": "The Solar System",
+  "subject": "Science - Class 5",
+  "language": "en",
+  "multiple_choice": [
+    {
+      "question": "Which are the inner planets (rocky planets)?",
+      "options": [
+        "Jupiter, Saturn, Uranus and Neptune",
+        "Mercury, Venus, Earth and Mars",
+        "Mercury, Venus, Jupiter and Saturn",
+        "Earth, Mars, Uranus and Neptune"
+      ],
+      "answer": 1,
+      "explanation": "The Planets: the inner (rocky) planets are Mercury, Venus, Earth and Mars; Jupiter, Saturn, Uranus and Neptune are the outer (gas or ice) planets."
+    },
+    {
+      "question": "What is the closest star system near the solar system?",
+      "options": [
+        "Alpha Centauri, about 4 light-years away",
+        "Alpha Centauri, about 40 light-years away",
+        "The Milky Way, about 4 light-years away",
+        "Proxima Centauri, about 400 light-years away"
+      ],
+      "answer": 0,
+      "explanation": "The Solar System - Where is it?: Alpha Centauri, about 4 light-years away; it is made up of Proxima Centauri, Alpha Centauri A and B."
+    },
+    {
+      "question": "What is the difference between stars and planets?",
+      "options": [
+        "Stars are made of rock, planets are made of ice",
+        "Planets are bigger and hotter than stars",
+        "Stars move around planets",
+        "Stars produce their own light, planets don't"
+      ],
+      "answer": 3,
+      "explanation": "Stars: they produce their own light and heat. Planets: they don't produce their own light and they move around a star."
+    },
+    {
+      "question": "Where do asteroids mainly move around the Sun?",
+      "options": [
+        "Between the Earth and Mars",
+        "Between Saturn and Uranus",
+        "Between Mars and Jupiter",
+        "Between the Sun and Mercury"
+      ],
+      "answer": 2,
+      "explanation": "Asteroids: they don't have a fixed orbit and move around the Sun, mainly between Mars and Jupiter."
+    },
+    {
+      "question": "How does a comet get its bright tail?",
+      "options": [
+        "Near a hot star, part of its ice turns into gas",
+        "It burns when it enters Earth's atmosphere",
+        "It reflects the light of the Moon",
+        "Its rocks break into many small pieces"
+      ],
+      "answer": 0,
+      "explanation": "Comets: when they pass near a hot star, part of the ice turns into gas, forming a bright tail."
+    },
+    {
+      "question": "A parsec is equal to about...",
+      "options": [
+        "9 trillion kilometres",
+        "3.3 light-years",
+        "33 light-years",
+        "one year of light"
+      ],
+      "answer": 1,
+      "explanation": "Distances in the Universe: another unit is the parsec, equal to about 3.3 light-years. 9 trillion km is one light-year."
+    },
+    {
+      "question": "Why did life develop on the Earth?",
+      "options": [
+        "Because it is the biggest planet",
+        "Because it is the closest planet to the Sun",
+        "Because it has a natural satellite",
+        "Thanks to the presence of water and oxygen"
+      ],
+      "answer": 3,
+      "explanation": "What is the Earth?: thanks to the presence of water and oxygen, life developed on it."
+    },
+    {
+      "question": "Which layer is rigid and rocky, forms the continents and lies under the oceans?",
+      "options": [
+        "The mantle",
+        "The outer core",
+        "The crust",
+        "The inner core"
+      ],
+      "answer": 2,
+      "explanation": "The Earth's layers: the crust is the rigid, rocky outer layer. The mantle is made of incandescent rocks."
+    },
+    {
+      "question": "Why is the inner core of the Earth solid, even if it is very hot?",
+      "options": [
+        "Because the metals are under very high pressure",
+        "Because it is made of ice and dust",
+        "Because it is the coldest layer of the Earth",
+        "Because it is made of incandescent rocks"
+      ],
+      "answer": 0,
+      "explanation": "The Earth's layers: the inner core is formed mainly of metals under such high pressure that they are solid, despite being at a very high temperature."
+    },
+    {
+      "question": "How long does the Earth take to revolve around the Sun?",
+      "options": [
+        "About 24 hours",
+        "About 365 days and 6 hours",
+        "About 27 days",
+        "About 6 days and 365 hours"
+      ],
+      "answer": 1,
+      "explanation": "Revolution: it takes about 365 days and 6 hours (one year). 24 hours is the rotation, 27 days is the Moon."
+    },
+    {
+      "question": "Why does the Moon always show the same face to the Earth?",
+      "options": [
+        "Because the Moon doesn't turn on itself",
+        "Because the Sun lights only one side of the Moon",
+        "Because its rotation and revolution have the same duration",
+        "Because the Earth moves faster than the Moon"
+      ],
+      "answer": 2,
+      "explanation": "The Moon - Movements: rotation and revolution both take about 27 days, so the Moon always shows the same face to the Earth."
+    },
+    {
+      "question": "Why do the Moon and the Sun seem similar in size?",
+      "options": [
+        "Because they are the same size",
+        "Because the Moon reflects the Sun's light",
+        "Because the Sun is very far from the Moon",
+        "The Moon is 400 times smaller, but 400 times closer"
+      ],
+      "answer": 3,
+      "explanation": "What is the Moon?: it's 400 times smaller than the Sun, but 400 times closer to the Earth, so it seems similar in size."
+    },
+    {
+      "question": "Why do we see different shapes of the Moon (lunar phases)?",
+      "options": [
+        "We see different parts of its illuminated half",
+        "The Moon changes its size every night",
+        "The Earth's shadow covers part of the Moon",
+        "Clouds hide different parts of the Moon"
+      ],
+      "answer": 0,
+      "explanation": "Lunar phases: we see different parts of its illuminated half, depending on how the Sun's rays strike it. The Earth's shadow is an eclipse."
+    },
+    {
+      "question": "What happens during a solar eclipse?",
+      "options": [
+        "The Earth is between the Sun and the Moon",
+        "The Sun is between the Earth and the Moon",
+        "The Moon is between the Sun and the Earth",
+        "The Moon is completely in the Earth's umbra"
+      ],
+      "answer": 2,
+      "explanation": "Solar eclipse: the Moon is between the Sun and the Earth and prevents sunlight from reaching certain points of the Earth."
+    },
+    {
+      "question": "Gravity on the Moon is...",
+      "options": [
+        "about 6 times stronger than on Earth",
+        "about 6 times weaker than on Earth",
+        "the same as on Earth",
+        "zero, because the Moon has no gravity"
+      ],
+      "answer": 1,
+      "explanation": "Gravity on the Moon: the Moon has less gravity than Earth, about 6 times weaker. That is why astronauts can jump higher on the Moon."
+    }
+  ],
+  "true_false": [
+    {
+      "statement": "The solar system is in the Milky Way Galaxy.",
+      "answer": true,
+      "explanation": "The Solar System - Where is it?: the solar system is in the Milky Way Galaxy."
+    },
+    {
+      "statement": "Pluto is still the ninth planet of the solar system.",
+      "answer": false,
+      "explanation": "Pluto was the ninth planet until 2006, when it was classified as a dwarf planet."
+    },
+    {
+      "statement": "The solar system formed about 4.7 billion years ago from a cloud of gas and dust called a solar nebula.",
+      "answer": true,
+      "explanation": "The Solar System - How did it form?"
+    },
+    {
+      "statement": "Compared to other stars, the Sun is a very big star.",
+      "answer": false,
+      "explanation": "Stars: the Sun looks big because it is the closest star to Earth, but compared to other stars it is quite small."
+    },
+    {
+      "statement": "Stars are huge, hot balls of gas, mainly hydrogen.",
+      "answer": true,
+      "explanation": "Stars: they are huge, hot balls of gas, mainly hydrogen, and produce their own light and heat."
+    },
+    {
+      "statement": "A meteorite burns in the atmosphere and never reaches the ground.",
+      "answer": false,
+      "explanation": "A meteoroid that burns is a shooting star (meteor); a piece that reaches the ground is a meteorite."
+    },
+    {
+      "statement": "Comets are made of ice, dust and rocks.",
+      "answer": true,
+      "explanation": "Comets: near a hot star part of the ice turns into gas and forms a bright tail."
+    },
+    {
+      "statement": "A light-year measures time, not distance.",
+      "answer": false,
+      "explanation": "A light-year is a distance: how far light travels in one year (about 9 trillion km)."
+    },
+    {
+      "statement": "The Earth's crust is made of melted rocks and metals in their liquid state.",
+      "answer": false,
+      "explanation": "That is the outer core. The crust is the rigid, rocky outer layer."
+    },
+    {
+      "statement": "The Earth's axis is the imaginary line joining the North and South Poles.",
+      "answer": true,
+      "explanation": "The Earth's axis: the imaginary line that goes through the Earth joining the poles."
+    },
+    {
+      "statement": "The revolution of the Earth around the Sun causes day and night.",
+      "answer": false,
+      "explanation": "Day and night are caused by the rotation (about 24 hours). The revolution takes one year."
+    },
+    {
+      "statement": "The Moon has no light of its own: it reflects the Sun's light.",
+      "answer": true,
+      "explanation": "What is the Moon?: it is illuminated by the Sun and reflects its light."
+    },
+    {
+      "statement": "On the Moon the temperature is the same during the day and at night.",
+      "answer": false,
+      "explanation": "Without atmosphere there are big differences: about +110 °C by day and -150 °C at night."
+    },
+    {
+      "statement": "During a lunar eclipse the Earth is between the Sun and the Moon.",
+      "answer": true,
+      "explanation": "Lunar eclipse: the Earth casts its shadow on the Moon."
+    },
+    {
+      "statement": "The farther apart objects are, the stronger gravity is.",
+      "answer": false,
+      "explanation": "What is gravity?: the farther apart objects are, the weaker gravity is."
+    }
+  ]
+}

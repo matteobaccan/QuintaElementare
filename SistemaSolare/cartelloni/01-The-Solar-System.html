@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Solar System</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .intro { --c: var(--red); padding: 10px 16px; font-size: 16px; margin: 0 6px; }
+  #orbits { display: block; width: 100%; height: 300px; margin-top: 4px; }
+  .planets { --c: var(--red); --t: #f58aa0; flex: 1.45; }
+  .others  { --c: var(--green); --t: #b7e07f; flex: 1; }
+  .sub { border-radius: 10px; padding: 8px 10px; flex: 1; position: relative; min-height: 165px; }
+  .sub h4 { margin: 0 0 4px; font-family: Fredoka; font-weight: 600; font-size: 14px; line-height: 1.15; }
+  .sub h4 small { font-weight: 500; font-size: 12.5px; display: block; }
+  .inner { background: #fff2c9; --c: #e98a2f; }
+  .outer { background: #dcecfb; --c: #2f6fbf; }
+  .pluto { --c: var(--purple); --t: #c7b2f0; flex: 1; }
+  .where { --c: #2b8fc4; --t: #8fd3e4; flex: 1.25; }
+  .form  { --c: #f08a24; --t: var(--orange); font-size: 16px; }
+</style></head>
+<body><div class="page">
+
+  <div class="title" style="--bg: #ffcf4d">THE SOLAR SYSTEM</div>
+
+  <div class="box intro">
+    The solar system is made up of the <b>Sun</b>, <b>eight planets</b>, <b>moons</b> (natural satellites),
+    <b>asteroids</b>, <b>meteoroids</b>, <b>meteorites</b> and <b>comets</b>.
+  </div>
+
+  <svg id="orbits" viewBox="0 0 742 300"></svg>
+
+  <div class="row">
+    <div class="box planets"><span class="tag">THE PLANETS</span>
+      <p>There are <b>eight planets</b> in the solar system. They move around the Sun.</p>
+      <div class="flex" style="align-items: stretch; gap: 12px; margin-top: 6px">
+        <div class="sub inner">
+          <h4>INNER PLANETS <small>(rocky planets)</small></h4>
+          <ul><li>Mercury</li><li>Venus</li><li>Earth</li><li>Mars</li></ul>
+          <i class="art" data-art="earth" style="width:46px; position:absolute; right:40px; bottom:10px"></i>
+          <i class="art" data-art="asteroid" style="width:30px; position:absolute; right:10px; bottom:58px"></i>
+          <i class="art" data-art="asteroid" style="width:24px; position:absolute; right:12px; bottom:22px"></i>
+        </div>
+        <div class="sub outer">
+          <h4>OUTER PLANETS <small>(gas or ice planets)</small></h4>
+          <ul><li>Jupiter</li><li>Saturn</li><li>Uranus</li><li>Neptune</li></ul>
+          <i class="art" data-art="saturn" data-opts='{"fill":"#ffd23f","ring":"#ffe27a"}' style="width:74px; position:absolute; right:8px; bottom:16px"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="box others"><span class="tag">OTHER BODIES</span>
+      <ul style="margin-top: 2px">
+        <li>Moons (natural satellites)</li><li>Asteroids</li><li>Meteoroids</li><li>Meteorites</li><li>Comets</li>
+      </ul>
+      <div style="position: relative; height: 92px; margin-top: 4px">
+        <i class="art" data-art="moon" style="width:70px; position:absolute; right:14px; top:-56px"></i>
+        <i class="art" data-art="asteroid" style="width:62px; position:absolute; left:20px; top:12px"></i>
+        <i class="art" data-art="comet" style="width:76px; position:absolute; right:4px; top:18px"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box pluto"><span class="tag">PLUTO</span>
+      <p style="font-size: 16px">Pluto was considered the <b>ninth planet</b> until <b>2006</b>,
+        when it was classified as a <span class="hl">dwarf planet</span>.</p>
+      <div class="center"><i class="art" data-art="pluto" style="width:78px"></i></div>
+    </div>
+    <div class="box where"><span class="tag">WHERE IS IT?</span>
+      <i class="art" data-art="star" style="width:26px; position:absolute; left:150px; top:-14px"></i>
+      <p style="font-size: 16px">The solar system is in the <span class="hlo">Milky Way Galaxy</span>.</p>
+      <p style="font-size: 16px">The closest star system near the solar system is <span class="hlo">Alpha Centauri</span>,
+        about <b>4 light-years</b> away. It's made up of the stars <b>Proxima Centauri</b>,
+        <b>Alpha Centauri A</b> and <b>B</b>.</p>
+      <i class="art" data-art="star" style="width:30px; position:absolute; right:44px; bottom:6px"></i>
+      <i class="art" data-art="star" style="width:22px; position:absolute; right:14px; bottom:12px"></i>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box form grow"><span class="tag">HOW DID IT FORM?</span>
+      The solar system formed about <span class="hlo">4.7 billion years ago</span> from a cloud of gas and dust
+      called a <span class="hlo">solar nebula</span>. The <b>Sun</b> formed in the centre and the <b>planets</b>
+      formed from the remaining dust and rocks.
+    </div>
+  </div>
+
+</div>
+<script src="art.js"></script>
+<script>
+// The orbit drawing: the Sun on the left edge, dashed orbits, the planets in
+// order, the asteroid belt between Mars and Jupiter.
+const svg = document.getElementById("orbits");
+const SX = -70, SY = 150;
+const P = [
+  ["MERCURY", 108, 12, "planet", { fill: "#8f8f8f" }],
+  ["VENUS", 170, 17, "planet", { fill: "#f7a448" }],
+  ["EARTH", 240, 22, "earth", {}],
+  ["MARS", 314, 21, "planet", { fill: "#e8452c" }],
+  ["JUPITER", 452, 36, "planet", { fill: "#f7a85a", bands: true }],
+  ["SATURN", 548, 27, "saturn", { fill: "#f6b26b" }],
+  ["URANUS", 630, 21, "planet", { fill: "#5f93d6" }],
+  ["NEPTUNE", 700, 22, "planet", { fill: "#2f78b8" }],
+];
+let s = "";
+// orbits
+for (const [, x] of P) s += `<circle cx="${SX}" cy="${SY}" r="${x - SX}" fill="none" stroke="#333" stroke-width="1.8" stroke-dasharray="7 8"/>`;
+// asteroid belt
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 70; i++) {
+  const R = 383 - SX + (rnd() - .5) * 34, a = (rnd() - .5) * 0.78;
+  const x = SX + R * Math.cos(a), y = SY + R * Math.sin(a);
+  if (y > 6 && y < 294) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2 + rnd() * 4).toFixed(1)}" fill="#3a78c9"/>`;
+}
+// sun
+s += `<g>${[...Array(22)].map((_, i) => { const a = -1.3 + i * 0.124;
+  return `<line x1="${SX + 150 * Math.cos(a)}" y1="${SY + 150 * Math.sin(a)}" x2="${SX + 168 * Math.cos(a)}" y2="${SY + 168 * Math.sin(a)}" stroke="#f4a62a" stroke-width="3.5" stroke-linecap="round"/>`; }).join("")}</g>
+  <circle cx="${SX}" cy="${SY}" r="142" fill="#ffb84d" stroke="#f08a24" stroke-width="3"/>
+  <circle cx="${SX}" cy="${SY}" r="118" fill="#ffc96b"/>
+  <text x="14" y="${SY + 4}" font-family="Fredoka" font-weight="600" font-size="20" fill="#8a4a00">SUN</text>`;
+// planets
+for (const [name, x, r, kind, o] of P) {
+  const w = kind === "saturn" ? r * 2 * 1.4 : r * 2;
+  s += `<svg x="${x - w / 2}" y="${SY - r}" width="${w}" height="${r * 2}" viewBox="${kind === "saturn" ? "0 0 140 100" : "0 0 100 100"}" overflow="visible">${ART[kind](o).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
+  if (name === "URANUS") s += `<ellipse cx="${x}" cy="${SY}" rx="5" ry="${r + 9}" fill="none" stroke="#1f4f8f" stroke-width="2.5"/>`;
+  s += `<text x="${x}" y="${SY - r - 12}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13.5" fill="#1f2430"
+          paint-order="stroke" stroke="#fffefb" stroke-width="5">${name}</text>`;
+}
+// asteroid belt label
+s += `<text x="383" y="290" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13.5" paint-order="stroke" stroke="#fffefb" stroke-width="6">ASTEROID BELT</text>
+  <path d="M383 270 L383 226" stroke="#1f2430" stroke-width="2"/><path d="M376 234 L383 222 L390 234" fill="none" stroke="#1f2430" stroke-width="2"/>`;
+svg.innerHTML = s;
+</script>
+</body></html>

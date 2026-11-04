@@ -1,0 +1,454 @@
+{
+  "title": "The Solar System",
+  "subject": "Science - Class 5 - Solar system, galaxies, Earth, Moon, gravity",
+  "accent": "#F5B935",
+  "layout": { "orientation": "landscape", "columns": 2 },
+  "keywords_label": "KEYWORDS TO REMEMBER",
+  "keywords": [
+    "Milky Way Galaxy",
+    "Alpha Centauri",
+    "4.7 billion years ago",
+    "solar nebula",
+    "light-year",
+    "water and oxygen",
+    "Earth's axis",
+    "rotation",
+    "revolution",
+    "natural satellite",
+    "craters",
+    "27 days",
+    "the same face",
+    "lunar phases",
+    "eclipses",
+    "gravity"
+  ],
+  "sections": [
+    {
+      "heading": "1 - THE SOLAR SYSTEM",
+      "color": "#F5B935",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The solar system is made up of the Sun, eight planets, moons (natural satellites), asteroids, meteoroids, meteorites and comets."
+        },
+        {
+          "type": "flow",
+          "steps": ["SUN", "Mercury", "Venus", "Earth", "Mars"],
+          "caption": "Il disegno in alto: i pianeti in ordine dal Sole, ognuno sulla sua orbita tratteggiata..."
+        },
+        {
+          "type": "flow",
+          "steps": ["ASTEROID BELT", "Jupiter", "Saturn", "Uranus", "Neptune"],
+          "caption": "...poi, dopo Marte, la fascia degli asteroidi e i quattro pianeti esterni."
+        }
+      ]
+    },
+    {
+      "heading": "THE PLANETS",
+      "color": "#E5475B",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "There are eight planets in the solar system. They move around the Sun."
+        },
+        {
+          "type": "table",
+          "headers": ["INNER PLANETS (rocky planets)", "OUTER PLANETS (gas or ice planets)"],
+          "rows": [
+            ["Mercury", "Jupiter"],
+            ["Venus", "Saturn"],
+            ["Earth", "Uranus"],
+            ["Mars", "Neptune"]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "OTHER BODIES",
+      "color": "#8BC34A",
+      "blocks": [
+        {
+          "type": "list",
+          "items": ["Moons (natural satellites)", "Asteroids", "Meteoroids", "Meteorites", "Comets"]
+        }
+      ]
+    },
+    {
+      "heading": "PLUTO",
+      "color": "#9575CD",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Pluto was considered the ninth planet until **2006**, when it was classified as a **dwarf planet**."
+        }
+      ]
+    },
+    {
+      "heading": "WHERE IS IT?",
+      "color": "#17B8C4",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The solar system is in the **Milky Way Galaxy**. The closest star system near the solar system is **Alpha Centauri**, about 4 light-years away. It's made up of the stars Proxima Centauri, Alpha Centauri A and B."
+        }
+      ]
+    },
+    {
+      "heading": "HOW DID IT FORM?",
+      "color": "#FF8A3D",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The solar system formed about **4.7 billion years ago** from a cloud of gas and dust called a **solar nebula**. The Sun formed in the centre and the planets formed from the remaining dust and rocks."
+        },
+        {
+          "type": "flow",
+          "steps": ["cloud of gas and dust (solar nebula)", "the Sun formed in the centre", "the planets formed from the remaining dust and rocks"]
+        }
+      ]
+    },
+    {
+      "heading": "2 - GALAXIES AND HEAVENLY BODIES: GALAXIES",
+      "color": "#3F7FD0",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Galaxies are huge groups of stars, planets and other celestial bodies.",
+            "There are billions of galaxies in the Universe.",
+            "Our galaxy is the **Milky Way**. It contains the Sun and the solar system."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "STARS AND PLANETS",
+      "color": "#F5C518",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Stars are huge, hot balls of gas, mainly hydrogen. They produce their own light and heat."
+        },
+        {
+          "type": "text",
+          "text": "The Sun is a star. It looks big to us because it is the closest star to Earth, but compared to other stars it is quite small."
+        },
+        {
+          "type": "table",
+          "headers": ["", "STARS", "PLANETS"],
+          "rows": [
+            ["Light", "produce their own light and heat", "don't produce their own light"],
+            ["Made of", "gas, mainly hydrogen", "rock (Earth) or gas (Jupiter)"],
+            ["Example", "the Sun", "Earth (rocky planet), Jupiter (gas planet)"]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Planets move around a star."
+        }
+      ]
+    },
+    {
+      "heading": "NATURAL SATELLITES (MOONS)",
+      "color": "#5DAA3C",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Moons are natural satellites that move around a planet.",
+            "The Earth has one moon: the Moon."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ASTEROIDS",
+      "color": "#9575CD",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Asteroids are rocky objects.",
+            "They don't have a fixed orbit and move around the Sun, mainly between Mars and Jupiter."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "COMETS",
+      "color": "#FF8A3D",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Comets are made of ice, dust and rocks.",
+            "They move around the Sun.",
+            "When they pass near a hot star, part of the ice turns into gas forming a bright tail."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "METEOROIDS, METEORITES AND \"SHOOTING STARS\"",
+      "color": "#E5475B",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": [
+            "METEOROID: a small rocky piece, usually from comets or asteroids",
+            "it enters Earth's atmosphere and burns: a \"shooting star\" (meteor)",
+            "a piece reaches the ground: a METEORITE"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "DISTANCES IN THE UNIVERSE",
+      "color": "#3F9FD0",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The Universe is very big, so scientists use large units of measurement."
+        },
+        {
+          "type": "table",
+          "headers": ["Unit", "What it is"],
+          "rows": [
+            ["**light-year**", "the distance that light travels in one year (about 9 trillion km)"],
+            ["parsec", "about 3.3 light-years"]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "3 - THE EARTH: WHAT IS THE EARTH?",
+      "color": "#F2785C",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The Earth is a particular planet because, thanks to the presence of **water** and **oxygen**, **life** developed on it.",
+            "It's the **only planet** that we know of which allows life.",
+            "Scientists don't exclude the possibility that somewhere else in the Universe there is life, but for now they haven't discovered any."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "THE EARTH CHANGES",
+      "color": "#5DAA3C",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Our planet has not always been as it is today because it's **changing all the time**."
+        }
+      ]
+    },
+    {
+      "heading": "THE EARTH'S LAYERS",
+      "color": "#F5A623",
+      "blocks": [
+        {
+          "type": "flow",
+          "steps": ["CRUST", "MANTLE", "OUTER CORE", "INNER CORE"],
+          "caption": "Dal disegno della Terra tagliata a spicchio: gli strati dall'esterno verso il centro."
+        },
+        {
+          "type": "table",
+          "headers": ["Layer", "What it is like"],
+          "rows": [
+            ["Crust", "rigid, rocky outer layer that forms the continents and lies under the oceans"],
+            ["Mantle", "made of incandescent rocks"],
+            ["Outer core", "made of melted rocks and metals in their liquid state"],
+            ["Inner core", "formed mainly of metals under such high pressure that they are solid, despite being at a very high temperature"]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "THE EARTH'S AXIS",
+      "color": "#F5A623",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The imaginary line that goes through the Earth joining the North and South Poles is called the **Earth's axis**."
+        }
+      ]
+    },
+    {
+      "heading": "THE EARTH MAKES TWO MOVEMENTS",
+      "color": "#5B8FB0",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["", "ROTATION", "REVOLUTION"],
+          "rows": [
+            ["What", "the Earth **rotates** on its axis", "the Earth **revolves around the Sun**"],
+            ["How long", "about 24 hours", "about 365 days and 6 hours (one year)"],
+            ["It causes", "day and night", ""]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "4 - THE MOON: WHAT IS THE MOON?",
+      "color": "#E5475B",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The Moon is the **natural satellite** of the Earth.",
+            "It **hasn't light of its own**, but it is illuminated by the Sun. It **reflects** the Sun's light.",
+            "The Moon is about **one quarter** of the size of the Earth.",
+            "It's 400 times smaller than the Sun, but it's 400 times closer to the Earth, so it seems similar in size."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "SURFACE AND ATMOSPHERE",
+      "color": "#17A2A8",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The Moon **hasn't atmosphere**.",
+            "Its surface is covered in **craters** due to the continuous bombardment by meteorites.",
+            "The lack of atmosphere causes big temperature differences."
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["During the day", "At night"],
+          "rows": [["+110 °C", "-150 °C"]]
+        }
+      ]
+    },
+    {
+      "heading": "MOVEMENTS",
+      "color": "#8BC34A",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The Moon turns on itself (**rotation**) and also revolves around the Earth (**revolution**).",
+            "Both movements take about **27 days**.",
+            "Since the rotation and the revolution have the same duration, the Moon always shows **the same face** to the Earth. So we never see the dark side of the Moon!"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "LUNAR PHASES",
+      "color": "#F5A623",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "We see different shapes of the Moon because we see different parts of its illuminated half, depending on how the Sun's rays strike it."
+        },
+        {
+          "type": "flow",
+          "steps": [
+            "NEW MOON: the Moon is not seen",
+            "WAXING CRESCENT: a crescent is seen getting bigger",
+            "FULL MOON: we can see the whole Moon",
+            "WANING MOON: a smaller and smaller sickle shape is seen"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "ECLIPSES",
+      "color": "#F06292",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "An eclipse happens when the Sun, Earth and Moon are in a particular position. Eclipses can be lunar (of the Moon) or solar (of the Sun)."
+        },
+        {
+          "type": "flow",
+          "steps": ["SUN", "EARTH", "MOON"],
+          "caption": "Lunar eclipse: the Earth is between the Sun and the Moon."
+        },
+        {
+          "type": "flow",
+          "steps": ["SUN", "MOON", "EARTH"],
+          "caption": "Solar eclipse: the Moon is between the Sun and the Earth."
+        },
+        {
+          "type": "table",
+          "headers": ["LUNAR ECLIPSE", "SOLAR ECLIPSE"],
+          "rows": [
+            ["The Earth is between the Sun and the Moon.", "The Moon is between the Sun and the Earth."],
+            ["The Earth casts its shadow on the Moon.", "The Moon prevents sunlight from reaching certain points of the Earth. At those points we see the darkening of the Sun."],
+            ["When the Moon is completely in the **umbra** there is a total eclipse. When it enters the **penumbra** there is a partial eclipse.", "Solar eclipses can be total or partial depending on the position of the Moon."]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "5 - THE FORCE OF GRAVITY: ISAAC NEWTON",
+      "color": "#FF8A3D",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Isaac Newton (1643-1727) studied gravity.",
+            "He saw an apple fall from a tree."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "WHAT IS GRAVITY?",
+      "color": "#3F8F9F",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Gravity is a force that attracts objects.",
+            "Bigger objects have stronger gravity.",
+            "The farther apart objects are, the weaker gravity is."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "GRAVITY IN SPACE",
+      "color": "#8BAF5A",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Gravity works on Earth and in space.",
+            "Stars and planets attract each other."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "GRAVITY ON THE MOON",
+      "color": "#F06292",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "The Moon has less gravity than Earth.",
+            "Its gravity is about 6 times weaker.",
+            "Astronauts can jump higher on the Moon."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "REMEMBER!",
+      "color": "#F5C518",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**Gravity is the force that attracts objects to each other.**"
+        }
+      ]
+    }
+  ]
+}

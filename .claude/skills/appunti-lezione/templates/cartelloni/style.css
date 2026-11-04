@@ -1,0 +1,115 @@
+/* Shared look of the redrawn posters: same layout and colours as the
+   hand-made originals, printed lettering for readability. One page = A4. */
+@import url("https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap");
+
+@page { size: 210mm 297mm; margin: 0; }
+
+:root {
+  --ink: #1f2430;
+  --yellow: #ffd94a;
+  --orange: #ffb347;
+  --pink: #f7a1b8;
+  --red: #e5475b;
+  --green: #7cc35b;
+  --blue: #5aa9e6;
+  --teal: #2bb0bf;
+  --purple: #9b7fd4;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; background: #ffffff; }
+
+.page {
+  width: 794px;
+  height: 1123px;
+  padding: 22px 26px;
+  overflow: hidden;
+  position: relative;
+  color: var(--ink);
+  font-family: "Andika", "Comic Sans MS", sans-serif;
+  font-size: 15px;
+  line-height: 1.32;
+  background: #fffefb;
+}
+
+/* ---- title banner ---- */
+.title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 4px 30px 6px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 1px;
+  border-radius: 18px;
+  background: var(--bg, var(--yellow));
+  position: relative;
+}
+
+/* ---- boxes with a marker label sitting on the top border ---- */
+.row { display: flex; gap: 16px; margin-top: 22px; }
+.box {
+  position: relative;
+  border: 3px solid var(--c, var(--red));
+  border-radius: 12px;
+  padding: 22px 14px 10px;
+  background: #fff;
+}
+.tag {
+  position: absolute;
+  top: -17px;
+  left: 12px;
+  padding: 1px 14px 2px;
+  border-radius: 8px;
+  background: var(--t, var(--c));
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+/* a long label that wraps on two lines, as on the hand-made poster */
+.tag.two { top: -20px; line-height: 1.08; padding: 2px 12px 3px; }
+.box.two { padding-top: 46px; }
+
+p { margin: 0 0 5px; }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 3px; }
+li::marker { color: var(--c, var(--ink)); font-size: 1.1em; }
+
+/* highlighter strokes, as on the poster */
+.hl  { background: linear-gradient(transparent 12%, #ffe45c 12%, #ffe45c 92%, transparent 92%); font-weight: 700; padding: 0 2px; }
+.hlo { background: linear-gradient(transparent 12%, #ffc46b 12%, #ffc46b 92%, transparent 92%); font-weight: 700; padding: 0 2px; }
+.hlp { background: linear-gradient(transparent 12%, #f8b4c4 12%, #f8b4c4 92%, transparent 92%); font-weight: 700; padding: 0 2px; }
+.hlb { background: linear-gradient(transparent 12%, #b9dcf5 12%, #b9dcf5 92%, transparent 92%); font-weight: 700; padding: 0 2px; }
+.hlg { background: linear-gradient(transparent 12%, #c9e8a6 12%, #c9e8a6 92%, transparent 92%); font-weight: 700; padding: 0 2px; }
+
+.label {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .5px;
+  text-align: center;
+  line-height: 1.1;
+}
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.art { display: inline-block; line-height: 0; }
+.art svg { width: 100%; height: auto; overflow: visible; }
+
+.flex { display: flex; gap: 10px; align-items: center; }
+.col  { display: flex; flex-direction: column; }
+.grow { flex: 1; }
+.center { text-align: center; }

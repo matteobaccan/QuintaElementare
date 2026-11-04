@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Galaxies and Heavenly Bodies</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page { font-size: 14.6px; }
+  .row { margin-top: 20px; }
+  .galaxies { --c: #3f86d6; --t: #9cc8f2; flex: 1.75; }
+  .planets  { --c: var(--red); --t: #f58aa0; flex: 1; }
+  .stars    { --c: #f2c21b; --t: #ffe36b; flex: 1; }
+  .moons    { --c: #5aac3a; --t: #a6db72; flex: 1.2; }
+  .asteroids{ --c: var(--purple); --t: #c7b2f0; flex: 1; }
+  .comets   { --c: #f08a24; --t: #ffc77a; flex: 1; }
+  .meteo    { --c: var(--red); --t: #f8a5b5; flex: 1.15; }
+  .dist     { --c: #2f8fc4; --t: #9ad1ee; }
+  .pin { position: absolute; }
+</style></head>
+<body><div class="page">
+
+  <div class="title" style="--bg: #ffb24d; font-size: 31px">GALAXIES AND HEAVENLY BODIES</div>
+
+  <div class="row" style="margin-top: 24px">
+    <div class="box galaxies"><span class="tag">GALAXIES</span>
+      <div class="flex" style="align-items: flex-start">
+        <div class="grow">
+          <p>Galaxies are <b>huge groups</b> of stars, planets and other celestial bodies.</p>
+          <p>There are <b>billions</b> of galaxies in the Universe.</p>
+          <p>Our galaxy is the <span class="hl">Milky Way</span>. It contains the Sun and the solar system.</p>
+        </div>
+        <div class="col" style="align-items: center; width: 168px">
+          <i class="art" data-art="galaxy" style="width:168px"></i>
+          <span class="chip" style="background:#e5475b; color:#fff; margin-top:-8px">MILKY WAY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box planets"><span class="tag">PLANETS</span>
+      <ul>
+        <li>Planets <b>don't produce</b> their own light.</li>
+        <li>They <b>move around a star</b>.</li>
+        <li>They can be made of <b>rock</b> (Earth) or <b>gas</b> (Jupiter).</li>
+      </ul>
+      <div class="flex" style="justify-content: space-around; margin-top: 6px">
+        <div class="col" style="align-items:center"><i class="art" data-art="earth" style="width:52px"></i>
+          <div class="label" style="margin-top:4px">EARTH<br><small>(rocky planet)</small></div></div>
+        <div class="col" style="align-items:center"><i class="art" data-art="planet" data-opts='{"fill":"#ffd04a","bands":true,"band":"#e9a93a"}' style="width:64px"></i>
+          <div class="label" style="margin-top:4px">JUPITER<br><small>(gas planet)</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box stars"><span class="tag">STARS</span>
+      <div class="flex">
+        <div class="grow">
+          <p>Stars are <b>huge, hot balls of gas</b>, mainly <b>hydrogen</b>.</p>
+          <p>They <b>produce their own light and heat</b>.</p>
+          <p>The Sun is a star. It looks big to us because it is the <b>closest star to Earth</b>,
+            but compared to other stars it is <b>quite small</b>.</p>
+        </div>
+        <i class="art" data-art="sun" style="width:132px"></i>
+        <span class="chip" style="background:#f8a5b5; width: 96px">THE SUN<br><small>(a star)</small></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box moons"><span class="tag">NATURAL SATELLITES (MOONS)</span>
+      <div class="flex">
+        <ul class="grow">
+          <li>Moons are <b>natural satellites</b> that move around a planet.</li>
+          <li>The Earth has <b>one moon</b>: the Moon.</li>
+        </ul>
+        <div class="col" style="align-items:center"><span class="label">THE MOON</span>
+          <i class="art" data-art="moon" style="width:70px; margin-top:4px"></i></div>
+      </div>
+    </div>
+    <div class="box asteroids"><span class="tag">ASTEROIDS</span>
+      <div class="flex">
+        <ul class="grow">
+          <li>Asteroids are <b>rocky objects</b>.</li>
+          <li>They don't have a fixed orbit and move around the Sun, mainly <b>between Mars and Jupiter</b>.</li>
+        </ul>
+        <div class="col" style="align-items:center; width: 70px; gap: 2px">
+          <i class="art" data-art="asteroid" style="width:46px"></i>
+          <div><i class="art" data-art="asteroid" style="width:28px"></i> <i class="art" data-art="asteroid" style="width:18px"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box comets"><span class="tag">COMETS</span>
+      <div class="flex">
+        <ul class="grow">
+          <li>Comets are made of <b>ice, dust and rocks</b>.</li>
+          <li>They move around the Sun.</li>
+          <li>When they pass near a hot star, part of the ice turns into gas, forming a <b>bright tail</b>.</li>
+        </ul>
+        <div class="col" style="align-items:center"><i class="art" data-art="comet" style="width:92px"></i>
+          <span class="label">COMET</span></div>
+      </div>
+    </div>
+    <div class="box meteo two"><span class="tag two" style="font-size:17px">METEOROIDS, METEORITES<br>AND "SHOOTING STARS"</span>
+      <div class="flex">
+        <ul class="grow">
+          <li><b>Meteoroids</b> are small rocky pieces, usually from comets or asteroids.</li>
+          <li>When they enter Earth's atmosphere they burn and become <b>"shooting stars"</b> (meteors).</li>
+          <li>If a piece reaches the ground it's called a <b>meteorite</b>.</li>
+        </ul>
+        <div class="col" style="align-items:center; gap: 4px; width: 78px">
+          <svg viewBox="0 0 100 60" style="width:74px"><ellipse cx="50" cy="30" rx="48" ry="26" fill="#3b7dd8" opacity=".85"/>
+            <path d="M88 8 C60 18 40 26 26 38" stroke="#ffd23f" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="26" cy="40" r="10" fill="#f6a623" stroke="#2b2b2b" stroke-width="2"/></svg>
+          <span class="label">METEOR</span>
+          <svg viewBox="0 0 100 60" style="width:74px"><ellipse cx="50" cy="46" rx="48" ry="12" fill="#f3b04a"/>
+            <path d="M20 44 C22 26 40 18 56 22 C72 18 84 30 80 44 Z" fill="#7e7e7e" stroke="#2b2b2b" stroke-width="2.2"/>
+            <circle cx="44" cy="32" r="3" fill="#555"/><circle cx="62" cy="34" r="4" fill="#555"/></svg>
+          <span class="label">METEORITE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="box dist grow"><span class="tag">DISTANCES IN THE UNIVERSE</span>
+      <div class="flex" style="align-items: center">
+        <ul class="grow">
+          <li>The Universe is very big, so scientists use <b>large units of measurement</b>.</li>
+          <li>A <span class="hl">light-year</span> is the distance that light travels in one year (about <b>9 trillion km</b>).</li>
+          <li>Another unit is the <b>parsec</b>, equal to about <b>3.3 light-years</b>.</li>
+        </ul>
+        <div class="col" style="width: 250px; align-items: center">
+          <div class="flex" style="gap: 4px; width: 100%">
+            <i class="art" data-art="star" style="width:52px"></i>
+            <div class="grow col" style="align-items:center">
+              <span class="label" style="font-size:14px">1 light-year</span>
+              <svg viewBox="0 0 160 16" style="width:100%"><line x1="2" y1="8" x2="150" y2="8" stroke="#1f2430" stroke-width="2.2" stroke-dasharray="7 6"/>
+                <path d="M146 2 L158 8 L146 14" fill="none" stroke="#1f2430" stroke-width="2.2"/></svg>
+            </div>
+          </div>
+          <span class="chip" style="background:#f2789a; color:#fff; margin-top: 6px">distance travelled by light<br>in one year</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="art.js"></script>
+</body></html>

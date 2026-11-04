@@ -235,9 +235,13 @@ def block_flowables(block, color, S):
 def section_flowables(section, color, S):
     head = ParagraphStyle("h", S["h2"], backColor=tint(color, 0.30),
                           borderColor=colors.HexColor(color))
-    out = [Paragraph(rl(section["heading"]), head), Rule(color), Spacer(1, 3)]
-    for block in section.get("blocks", []):
-        out.extend(block_flowables(block, color, S))
+    top = [Paragraph(rl(section["heading"]), head), Rule(color), Spacer(1, 3)]
+    blocks = [block_flowables(b, color, S) for b in section.get("blocks", [])]
+    # Keep the heading with its first block, so it never sits alone at the
+    # bottom of a column.
+    out = [KeepTogether(top + (blocks[0] if blocks else []))]
+    for flowables in blocks[1:]:
+        out.extend(flowables)
     out.append(Spacer(1, 7))
     return out
 
@@ -311,8 +315,10 @@ def build_pdf(data, out_path):
                                   borderWidth=1, borderPadding=(6, 7, 6, 7),
                                   borderRadius=5)
         label = data.get("keywords_label", "KEYWORDS")
-        body = ("&nbsp;&nbsp;<font color='%s'>&bull;</font>&nbsp;&nbsp;" % accent).join(
-            escape(k) for k in keywords)
+        # Non-breaking spaces inside a keyword, a normal space after each
+        # bullet, so lines wrap between keywords and never inside one.
+        body = ("&nbsp;&nbsp;<font color='%s'>&bull;</font> " % accent).join(
+            escape(k).replace(" ", "&nbsp;") for k in keywords)
         story.append(Paragraph("<font color='%s'>%s</font><br/>%s"
                                % (accent, escape(label), body), kw_style))
 

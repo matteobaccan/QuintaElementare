@@ -3,7 +3,8 @@
 
 Page 1: 5 multiple-choice questions
 Page 2: 5 open questions with ruled answer lines
-Page 3: answer key (correct letter + explanation, model answers)
+        - or, if the file has "true_false" instead, true/false statements
+Page 3: answer key (correct letter / true-false + explanation, model answers)
 
 Usage:
     python build_verifica.py verifica.json            # -> Verifica-<Title>.docx
@@ -46,6 +47,9 @@ LABELS = {
         "key_mc": "Scelta multipla", "key_open": "Domande aperte",
         "key_note": "Foglio per l'insegnante - non consegnare all'alunno.",
         "score": "Punteggio:", "points": "punti",
+        "tf_title": "Vero o falso",
+        "tf_hint": "Per ogni frase segna con una crocetta V (vero) o F (falso).",
+        "key_tf": "Vero o falso", "t": "V", "f": "F", "true": "VERO", "false": "FALSO",
     },
     "en": {
         "mc_title": "Multiple choice questions",
@@ -57,6 +61,9 @@ LABELS = {
         "key_mc": "Multiple choice", "key_open": "Open questions",
         "key_note": "Teacher's sheet - do not hand out to the pupil.",
         "score": "Score:", "points": "points",
+        "tf_title": "True or false",
+        "tf_hint": "Tick T (true) or F (false) for each sentence.",
+        "key_tf": "True or false", "t": "T", "f": "F", "true": "TRUE", "false": "FALSE",
     },
 }
 
@@ -78,10 +85,24 @@ def load_quiz(path):
 
     mc = data.get("multiple_choice") or []
     op = data.get("open_questions") or []
-    if len(mc) != 5:
-        errors.append("'multiple_choice' has %d items, expected 5" % len(mc))
-    if len(op) != 5:
+    tf = data.get("true_false") or []
+    if not 5 <= len(mc) <= 20:
+        errors.append("'multiple_choice' has %d items, expected 5 to 20" % len(mc))
+    if tf and op:
+        errors.append("use either 'open_questions' or 'true_false' for page 2, not both")
+    elif tf:
+        if not 5 <= len(tf) <= 20:
+            errors.append("'true_false' has %d items, expected 5 to 20" % len(tf))
+    elif len(op) != 5:
         errors.append("'open_questions' has %d items, expected 5" % len(op))
+
+    for i, q in enumerate(tf, 1):
+        if not q.get("statement"):
+            errors.append("true_false[%d]: missing 'statement'" % i)
+        if not isinstance(q.get("answer"), bool):
+            errors.append("true_false[%d]: 'answer' must be true or false" % i)
+        if not q.get("explanation"):
+            errors.append("true_false[%d]: missing 'explanation'" % i)
 
     for i, q in enumerate(mc, 1):
         opts = q.get("options") or []
@@ -106,6 +127,11 @@ def load_quiz(path):
     if len(set(q["answer"] for q in mc)) == 1:
         print("WARNING: every correct answer is the same letter - shuffle the options.",
               file=sys.stderr)
+    if tf:
+        n_true = sum(1 for q in tf if q["answer"])
+        if min(n_true, len(tf) - n_true) < len(tf) // 3:
+            print("WARNING: %d true / %d false - balance the true/false statements."
+                  % (n_true, len(tf) - n_true), file=sys.stderr)
 
     return data
 
@@ -157,6 +183,72 @@ def _page_header(doc, lab, title, subtitle, page_title, with_fields):
     _para(doc, page_title, size=13, bold=True, before=2, after=2)
 
 
+def _page2(data):
+    return data.get("true_false") or data.get("open_questions") or []
+
+
+def _cell_border(cell, sides=("top", "left", "bottom", "right"), size=8, color="555555"):
+    tcPr = cell._tc.get_or_add_tcPr()
+    borders = OxmlElement("w:tcBorders")
+    for side in sides:
+        el = OxmlElement("w:%s" % side)
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), str(size))
+        el.set(qn("w:color"), color)
+        borders.append(el)
+    tcPr.append(borders)
+
+
+def _fixed_widths(table, widths_cm):
+    """Word and LibreOffice read column widths from w:tblGrid, not from the
+    cells: write the grid and switch the table to a fixed layout."""
+    tbl = table._tbl
+    tblPr = tbl.tblPr
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tblPr.append(layout)
+    grid = tbl.tblGrid
+    for gc, w in zip(grid.findall(qn("w:gridCol")), widths_cm):
+        gc.set(qn("w:w"), str(int(w * 567)))
+    for row in table.rows:
+        for cell, w in zip(row.cells, widths_cm):
+            cell.width = Cm(w)
+
+
+def _tf_table(doc, lab, items):
+    """Statement | the two tick boxes, one row per statement."""
+    from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+    table = doc.add_table(rows=1 + len(items), cols=2)
+    _fixed_widths(table, (14.3, 2.7))
+
+    def boxes(cell, text, bold=False, size=11, font=None):
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        p = cell.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_after = Pt(0)
+        run = p.add_run(text)
+        run.bold = bold
+        run.font.size = Pt(size)
+        if font:
+            run.font.name = font
+            run._r.get_or_add_rPr().get_or_add_rFonts().set(qn("w:eastAsia"), font)
+
+    boxes(table.rows[0].cells[1], "%s      %s" % (lab["t"], lab["f"]), bold=True, size=10)
+    for i, q in enumerate(items, 1):
+        cells = table.rows[i].cells
+        cells[0].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        p = cells[0].paragraphs[0]
+        p.paragraph_format.space_before = Pt(4)
+        p.paragraph_format.space_after = Pt(4)
+        run = p.add_run("%d. %s" % (i, q["statement"]))
+        run.font.size = Pt(11)
+        boxes(cells[1], "\u2610    \u2610", size=16, font="Segoe UI Symbol")
+        _cell_border(cells[0], sides=("bottom",), size=4, color="DDDDDD")
+        _cell_border(cells[1], sides=("bottom",), size=4, color="DDDDDD")
+
+
 def build_docx(data, out_path):
     lab = labels_for(data.get("language"))
     doc = Document()
@@ -181,44 +273,67 @@ def build_docx(data, out_path):
     _para(doc, lab["mc_hint"], size=10, italic=True, color="555555", after=8)
 
     for i, q in enumerate(data["multiple_choice"], 1):
-        _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=2)
+        # keep_with_next: a question never splits from its options across pages
+        p = _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=2)
+        p.paragraph_format.keep_with_next = True
         for j, opt in enumerate(q["options"]):
-            _para(doc, "%s) %s" % (OPTION_LETTERS[j], opt), size=11, indent=0.8, after=1)
+            p = _para(doc, "%s) %s" % (OPTION_LETTERS[j], opt), size=11, indent=0.8, after=1)
+            p.paragraph_format.keep_with_next = j < len(q["options"]) - 1
 
-    # --- page 2: open questions -------------------------------------------
+    # --- page 2: open questions, or true/false ----------------------------
     doc.add_page_break()
-    _page_header(doc, lab, title, subtitle, lab["open_title"], with_fields=True)
-    _para(doc, lab["open_hint"], size=10, italic=True, color="555555", after=8)
+    if data.get("true_false"):
+        _page_header(doc, lab, title, subtitle, lab["tf_title"], with_fields=True)
+        _para(doc, lab["tf_hint"], size=10, italic=True, color="555555", after=8)
+        _tf_table(doc, lab, data["true_false"])
+    else:
+        _page_header(doc, lab, title, subtitle, lab["open_title"], with_fields=True)
+        _para(doc, lab["open_hint"], size=10, italic=True, color="555555", after=8)
 
-    for i, q in enumerate(data["open_questions"], 1):
-        _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=4)
-        for _ in range(int(q.get("lines", 3))):
-            _ruled(_para(doc, "", size=11, after=8, indent=0.3))
+        for i, q in enumerate(data["open_questions"], 1):
+            _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=4)
+            for _ in range(int(q.get("lines", 3))):
+                _ruled(_para(doc, "", size=11, after=8, indent=0.3))
 
     # --- page 3: answer key -----------------------------------------------
     doc.add_page_break()
     _page_header(doc, lab, title, subtitle, lab["key_title"], with_fields=False)
     _para(doc, lab["key_note"], size=10, italic=True, color="555555", after=8)
 
+    # a long quiz gets a denser key, so that it still fits on one page
+    dense = len(data["multiple_choice"]) + len(_page2(data)) > 12
+    hsize, tsize, gap = (9.5, 8.5, 0.5) if dense else (11, 10, 3)
+
     _para(doc, lab["key_mc"], size=12, bold=True, before=4, after=3)
     for i, q in enumerate(data["multiple_choice"], 1):
         letter = OPTION_LETTERS[q["answer"]]
-        p = _para(doc, "", size=11, after=3, indent=0.3)
+        p = _para(doc, "", size=hsize, after=gap, indent=0.3)
         head = p.add_run("%d. %s) %s" % (i, letter, q["options"][q["answer"]]))
         head.bold = True
-        head.font.size = Pt(11)
+        head.font.size = Pt(hsize)
         tail = p.add_run("  -  " + q["explanation"])
-        tail.font.size = Pt(10)
+        tail.font.size = Pt(tsize)
         tail.font.color.rgb = RGBColor.from_string("444444")
 
-    _para(doc, lab["key_open"], size=12, bold=True, before=10, after=3)
-    for i, q in enumerate(data["open_questions"], 1):
-        _para(doc, "%d. %s" % (i, q["question"]), size=10, bold=True, after=1, indent=0.3)
-        _para(doc, q["model_answer"], size=10, color="444444", after=5, indent=0.6)
+    if data.get("true_false"):
+        _para(doc, lab["key_tf"], size=12, bold=True, before=8, after=3)
+        for i, q in enumerate(data["true_false"], 1):
+            p = _para(doc, "", size=hsize, after=gap, indent=0.3)
+            head = p.add_run("%d. %s" % (i, lab["true"] if q["answer"] else lab["false"]))
+            head.bold = True
+            head.font.size = Pt(hsize)
+            tail = p.add_run("  -  " + q["explanation"])
+            tail.font.size = Pt(tsize)
+            tail.font.color.rgb = RGBColor.from_string("444444")
+    else:
+        _para(doc, lab["key_open"], size=12, bold=True, before=10, after=3)
+        for i, q in enumerate(data["open_questions"], 1):
+            _para(doc, "%d. %s" % (i, q["question"]), size=10, bold=True, after=1, indent=0.3)
+            _para(doc, q["model_answer"], size=10, color="444444", after=5, indent=0.6)
 
-    total = len(data["multiple_choice"]) + len(data["open_questions"])
+    total = len(data["multiple_choice"]) + len(_page2(data))
     _para(doc, "%s ____ / %d %s" % (lab["score"], total, lab["points"]),
-          size=10, italic=True, color="555555", before=10)
+          size=10, italic=True, color="555555", before=3 if dense else 10, after=0)
 
     doc.save(str(out_path))
     return out_path
@@ -235,7 +350,7 @@ def build_pdf(data, out_path):
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.lib.units import cm
     from reportlab.platypus import (HRFlowable, PageBreak, Paragraph,
-                                    SimpleDocTemplate, Spacer)
+                                    SimpleDocTemplate, Spacer, Table, TableStyle)
 
     lab = labels_for(data.get("language"))
     base = getSampleStyleSheet()["Normal"]
@@ -266,36 +381,85 @@ def build_pdf(data, out_path):
     story = []
     header(story, lab["mc_title"], True)
     story.append(Paragraph(escape(lab["mc_hint"]), S["hint"]))
+    from reportlab.platypus import KeepTogether
     for i, q in enumerate(data["multiple_choice"], 1):
-        story.append(Paragraph("%d. %s" % (i, escape(q["question"])), S["q"]))
+        block = [Paragraph("%d. %s" % (i, escape(q["question"])), S["q"])]
         for j, opt in enumerate(q["options"]):
-            story.append(Paragraph("%s) %s" % (OPTION_LETTERS[j], escape(opt)), S["opt"]))
+            block.append(Paragraph("%s) %s" % (OPTION_LETTERS[j], escape(opt)), S["opt"]))
+        story.append(KeepTogether(block))
 
     story.append(PageBreak())
-    header(story, lab["open_title"], True)
-    story.append(Paragraph(escape(lab["open_hint"]), S["hint"]))
-    for i, q in enumerate(data["open_questions"], 1):
-        story.append(Paragraph("%d. %s" % (i, escape(q["question"])), S["q"]))
-        for _ in range(int(q.get("lines", 3))):
-            story.append(Spacer(1, 0.55 * cm))
-            story.append(HRFlowable(width="100%", thickness=0.4, color="#AAAAAA"))
+    if data.get("true_false"):
+        header(story, lab["tf_title"], True)
+        story.append(Paragraph(escape(lab["tf_hint"]), S["hint"]))
+        from reportlab.platypus import Flowable
+
+        class TickBox(Flowable):
+            """A small empty square to tick, the same size on every row."""
+            def __init__(self, size):
+                Flowable.__init__(self)
+                self.size = size
+
+            def wrap(self, aw, ah):
+                return self.size, self.size
+
+            def draw(self):
+                self.canv.setLineWidth(0.9)
+                self.canv.setStrokeColor("#444444")
+                self.canv.rect(0, 0, self.size, self.size, stroke=1, fill=0)
+
+        bold = ParagraphStyle("tfh", base, fontName="Helvetica-Bold", fontSize=10, alignment=1)
+        stmt = ParagraphStyle("tfs", base, fontSize=10.5, leading=14)
+        box = 0.42 * cm
+        rows = [["", Paragraph(lab["t"], bold), Paragraph(lab["f"], bold)]]
+        for i, q in enumerate(data["true_false"], 1):
+            rows.append([Paragraph("%d. %s" % (i, escape(q["statement"])), stmt),
+                         TickBox(box), TickBox(box)])
+        t = Table(rows, colWidths=[14.2 * cm, 1.4 * cm, 1.4 * cm])
+        style = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                 ("ALIGN", (1, 0), (-1, -1), "CENTER"),
+                 ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+                 ("LEFTPADDING", (0, 0), (0, -1), 0), ("RIGHTPADDING", (0, 0), (0, -1), 10),
+                 ("LINEBELOW", (0, 1), (-1, -1), 0.3, "#DDDDDD")]
+        t.setStyle(TableStyle(style))
+        story.append(t)
+    else:
+        header(story, lab["open_title"], True)
+        story.append(Paragraph(escape(lab["open_hint"]), S["hint"]))
+        for i, q in enumerate(data["open_questions"], 1):
+            story.append(Paragraph("%d. %s" % (i, escape(q["question"])), S["q"]))
+            for _ in range(int(q.get("lines", 3))):
+                story.append(Spacer(1, 0.55 * cm))
+                story.append(HRFlowable(width="100%", thickness=0.4, color="#AAAAAA"))
 
     story.append(PageBreak())
     header(story, lab["key_title"], False)
     story.append(Paragraph(escape(lab["key_note"]), S["hint"]))
+    # a long quiz gets a denser key, so that it still fits on one page
+    dense = len(data["multiple_choice"]) + len(_page2(data)) > 12
+    key = ParagraphStyle("kd", S["key"], fontSize=9.3, leading=11.6, spaceAfter=1.5) if dense else S["key"]
+    small = 8.2 if dense else 9
     story.append(Paragraph(escape(lab["key_mc"]), S["h2"]))
     for i, q in enumerate(data["multiple_choice"], 1):
         letter = OPTION_LETTERS[q["answer"]]
         story.append(Paragraph(
-            "<b>%d. %s) %s</b><font size=9 color='#444444'> &ndash; %s</font>" % (
-                i, letter, escape(q["options"][q["answer"]]), escape(q["explanation"])),
-            S["key"]))
-    story.append(Paragraph(escape(lab["key_open"]), S["h2"]))
-    for i, q in enumerate(data["open_questions"], 1):
-        story.append(Paragraph("<b>%d. %s</b>" % (i, escape(q["question"])), S["key"]))
-        story.append(Paragraph(escape(q["model_answer"]), S["ans"]))
+            "<b>%d. %s) %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
+                i, letter, escape(q["options"][q["answer"]]), small, escape(q["explanation"])),
+            key))
+    if data.get("true_false"):
+        story.append(Paragraph(escape(lab["key_tf"]), S["h2"]))
+        for i, q in enumerate(data["true_false"], 1):
+            story.append(Paragraph(
+                "<b>%d. %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
+                    i, lab["true"] if q["answer"] else lab["false"], small, escape(q["explanation"])),
+                key))
+    else:
+        story.append(Paragraph(escape(lab["key_open"]), S["h2"]))
+        for i, q in enumerate(data["open_questions"], 1):
+            story.append(Paragraph("<b>%d. %s</b>" % (i, escape(q["question"])), S["key"]))
+            story.append(Paragraph(escape(q["model_answer"]), S["ans"]))
 
-    total = len(data["multiple_choice"]) + len(data["open_questions"])
+    total = len(data["multiple_choice"]) + len(_page2(data))
     story.append(Spacer(1, 0.4 * cm))
     story.append(Paragraph(
         "%s ____ / %d %s" % (lab["score"], total, lab["points"]), S["hint"]))

@@ -1,8 +1,9 @@
 # QuintaElementare
 
 Appunti di scuola primaria che partono da una foto e diventano materiale di
-studio utilizzabile: un **poster ridisegnato** al posto del cartellone
-fotografato storto, e una **verifica di 3 pagine** pronta da stampare.
+studio utilizzabile: il **cartellone rifatto** (uguale all'originale, ma
+pulito e leggibile) al posto della foto storta, e una **verifica** pronta da
+stampare.
 
 La trasformazione è automatizzata dalla skill [`appunti-lezione`](.claude/skills/appunti-lezione/SKILL.md),
 che vive dentro questo repo e si attiva da sola quando si lavora qui.
@@ -34,17 +35,19 @@ sbagliata, si corregge il JSON e si rigenera.
 
 ## Il flusso
 
-1. **Foto** del cartellone o dello schema disegnato in classe.
-2. Il modello **legge l'immagine** e ne ricostruisce il contenuto in
-   `appunti.json`: testo, elenchi, e soprattutto i disegni *ridisegnati* —
-   le sequenze con le frecce diventano blocchi `flow`, i confronti diventano
-   `table`.
-3. `build_appunti.py` rende quel JSON come **poster A4 a colori** (PDF + PNG a
-   200 dpi) e come markdown, riprendendo i colori degli evidenziatori originali.
-4. Il modello ricava da quegli appunti **5 domande a scelta multipla e 5 aperte**
-   in `verifica.json`, con soluzioni e spiegazioni.
-5. `build_verifica.py` produce la **verifica di 3 pagine**: scelta multipla,
-   domande aperte con le righe per rispondere, soluzioni per chi corregge.
+1. **Foto** dei cartelloni o degli schemi disegnati in classe (anche più d'una).
+2. Il modello **legge ogni immagine** e ne trascrive il contenuto in
+   `appunti.json`.
+3. **Ogni cartellone viene rifatto** uguale all'originale — stessa disposizione,
+   stessi colori, stessi disegni — ma pulito e leggibile: un HTML per foto in
+   `<lezione>/cartelloni/`, esportato in PNG e PDF da `render.py` (modello in
+   `.claude/skills/appunti-lezione/templates/cartelloni/`).
+4. Il modello **chiede quante domande** fare per tipo (scelta multipla 5-20;
+   poi 5 aperte oppure 5-20 vero/falso) e le scrive in `verifica.json`, con
+   soluzioni e spiegazioni.
+5. `build_verifica.py` produce la **verifica**: scelta multipla, poi aperte con
+   le righe per rispondere o vero/falso con le caselle, poi le soluzioni per
+   chi corregge.
 
 La regola che tiene insieme tutto: la verifica deve poter essere superata
 leggendo *solo* quegli appunti. Nessuna domanda richiede nozioni che non stanno
@@ -98,3 +101,4 @@ italiano.
 | Cartella | Argomento | Lingua |
 |---|---|---|
 | [`TheUniverse/`](TheUniverse/) | Universo, big bang, dimensioni e anni luce | Inglese (CLIL) |
+| [`SistemaSolare/`](SistemaSolare/) | Sistema solare, galassie e corpi celesti, la Terra, la Luna, la gravità (5 cartelloni, rifatti uno a uno in `cartelloni/`) | Inglese (CLIL) |

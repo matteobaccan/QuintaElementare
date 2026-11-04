@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Earth</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page { font-size: 15.8px; }
+  .abs { position: absolute; }
+  .what    { --c: #f07c5c; --t: #f9a58c; left: 26px; top: 104px; width: 288px; height: 304px; }
+  .axis    { --c: #f2a43a; --t: #ffd07a; left: 26px; top: 446px; width: 288px; height: 296px; }
+  .changes { --c: #5aac3a; --t: #c2e59a; left: 470px; top: 104px; width: 298px; height: 112px; }
+  .layers  { --c: #6d84a6; --t: #c6d3e6; left: 470px; top: 254px; width: 298px; height: 488px; }
+  .rot     { --c: #3f9b4a; --t: #cfe8a6; left: 26px; top: 850px; width: 352px; height: 246px; }
+  .rev     { --c: #5b8fb0; --t: #bcd7ea; left: 416px; top: 850px; width: 352px; height: 246px; }
+  .moves { left: 287px; top: 764px; width: 220px; background: #9fb3bf; border-radius: 10px; padding: 5px 8px;
+           font-family: Fredoka; font-weight: 600; font-size: 17px; line-height: 1.1; text-align: center; }
+  .lay { position: absolute; left: 136px; width: 150px; font-size: 13.4px; line-height: 1.25; }
+  .lay .chip { background: #ffbf5c; margin-bottom: 2px; }
+</style></head>
+<body><div class="page">
+
+  <div class="title" style="--bg: #8fb8e0">THE EARTH</div>
+
+  <svg class="abs" style="left:0; top:0; width:794px; height:1123px; z-index: 2; pointer-events:none" viewBox="0 0 794 1123">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+    <g fill="none" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)">
+      <path d="M352 238 C346 214 334 200 320 192" stroke="#f07c5c"/>
+      <path d="M436 240 C444 220 452 204 466 190" stroke="#8fcf6a"/>
+      <path d="M352 372 C344 400 334 420 318 432" stroke="#f2a43a"/>
+      <path d="M318 794 C262 796 236 808 214 840" stroke="#3f9b4a"/>
+      <path d="M476 794 C532 796 558 808 580 840" stroke="#7b9bb0"/>
+    </g>
+  </svg>
+
+  <i class="art abs" data-art="earth" style="left: 324px; top: 236px; width: 138px; z-index: 1"></i>
+
+  <div class="box abs what"><span class="tag">WHAT IS THE EARTH?</span>
+    <ul>
+      <li>The Earth is a particular planet because, thanks to the presence of <span class="hl">water</span>
+        and <span class="hl">oxygen</span>, <span class="hlo">life</span> developed on it.</li>
+      <li>It's the <span class="hlo">only planet</span> that we know of which allows life.</li>
+      <li>Scientists don't exclude the possibility that somewhere else in the Universe there is life,
+        but for now they haven't discovered any.</li>
+    </ul>
+  </div>
+
+  <div class="box abs axis"><span class="tag">THE EARTH'S AXIS</span>
+    <p>The <b>imaginary line</b> that goes through the Earth joining the <b>North</b> and <b>South Poles</b>
+      is called the <span class="hl">Earth's axis</span>.</p>
+    <svg viewBox="0 0 260 150" style="width: 252px; display:block; margin: 2px auto 0">
+      <g transform="translate(100 8) rotate(16 60 66)">
+        <svg x="0" y="6" width="120" height="120" viewBox="0 0 100 100" overflow="visible" id="axisEarth"></svg>
+        <line x1="60" y1="-8" x2="60" y2="140" stroke="#1f2430" stroke-width="2.4" stroke-dasharray="7 5"/>
+        <circle cx="60" cy="-8" r="5" fill="#e53935"/><circle cx="60" cy="140" r="5" fill="#e53935"/>
+      </g>
+      <rect x="168" y="2" width="88" height="22" rx="5" fill="#8fb8e0"/>
+      <text x="212" y="18" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13">North pole</text>
+      <rect x="46" y="124" width="86" height="22" rx="5" fill="#8fb8e0"/>
+      <text x="89" y="140" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13">South pole</text>
+      <rect x="0" y="48" width="70" height="40" rx="6" fill="#f9a58c"/>
+      <text x="35" y="64" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13">Earth's</text>
+      <text x="35" y="80" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13">axis</text>
+      <path d="M70 70 L150 82" stroke="#1f2430" stroke-width="2" marker-end="url(#ah)"/>
+    </svg>
+  </div>
+
+  <div class="box abs changes"><span class="tag">THE EARTH CHANGES</span>
+    Our planet has not always been as it is today, because it's <span class="hl">changing all the time</span>.
+  </div>
+
+  <div class="box abs layers"><span class="tag">THE EARTH'S LAYERS</span>
+    <svg class="abs" style="left: 0; top: 0; width: 298px; height: 536px" viewBox="0 0 298 536" id="layersArt"></svg>
+    <div class="lay" style="top: 28px"><span class="chip">CRUST</span><br>rigid, rocky outer layer that forms the continents and lies under the oceans</div>
+    <div class="lay" style="top: 148px"><span class="chip">MANTLE</span><br>made of incandescent rocks</div>
+    <div class="lay" style="top: 238px"><span class="chip">OUTER CORE</span><br>made of melted rocks and metals in their liquid state</div>
+    <div class="lay" style="top: 356px"><span class="chip">INNER CORE</span><br>formed mainly of metals under such high pressure that they are solid, despite being at a very high temperature</div>
+  </div>
+
+  <div class="abs moves">THE EARTH MAKES<br>TWO MOVEMENTS</div>
+
+  <div class="box abs rot"><span class="tag">ROTATION</span>
+    <div class="flex" style="align-items:flex-start">
+      <ul class="grow">
+        <li>The Earth <span class="hlg">rotates</span> on its axis.</li>
+        <li>It takes about <b>24 hours</b>.</li>
+        <li>It causes <b>day and night</b>.</li>
+      </ul>
+      <svg viewBox="0 0 130 160" style="width: 118px">
+        <svg x="15" y="30" width="100" height="100" viewBox="0 0 100 100" id="rotEarth"></svg>
+        <line x1="65" y1="8" x2="65" y2="154" stroke="#1f2430" stroke-width="2.4" stroke-dasharray="7 5"/>
+        <text x="74" y="18" font-family="Fredoka" font-weight="600" font-size="13">axis</text>
+        <path d="M8 92 C18 118 112 118 122 92" fill="none" stroke="#1f2430" stroke-width="3" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="box abs rev"><span class="tag">REVOLUTION</span>
+    <ul>
+      <li>The Earth <span class="hlb">revolves around the Sun</span>.</li>
+      <li>It takes about <b>365 days and 6 hours</b> (one year).</li>
+    </ul>
+    <svg viewBox="0 0 320 110" style="width: 318px; display:block; margin-top: 2px">
+      <ellipse cx="150" cy="58" rx="138" ry="40" fill="none" stroke="#1f2430" stroke-width="2.4" stroke-dasharray="9 7"/>
+      <svg x="110" y="16" width="84" height="84" viewBox="0 0 100 100" id="revSun"></svg>
+      <svg x="262" y="32" width="48" height="48" viewBox="0 0 100 100" id="revEarth"></svg>
+      <path d="M220 96 C236 92 250 88 262 80" fill="none" stroke="#1f2430" stroke-width="3" marker-end="url(#ah)"/>
+      <text x="60" y="20" font-family="Fredoka" font-weight="600" font-size="13">Sun</text>
+      <text x="268" y="26" font-family="Fredoka" font-weight="600" font-size="13">Earth</text>
+    </svg>
+  </div>
+
+</div>
+<script src="art.js"></script>
+<script>
+const inner = (s) => s.replace(/^<svg[^>]*>|<\/svg>$/g, "");
+for (const id of ["axisEarth", "rotEarth", "revEarth"]) document.getElementById(id).innerHTML = inner(ART.earth());
+document.getElementById("revSun").innerHTML = inner(ART.sun());
+
+// Cut-away Earth: left half is the planet, right half shows the layers.
+const cx = 66, cy = 250, R = 60;
+const layers = [[60, "#7a4a1f"], [55, "#f07c1f"], [34, "#ffad33"], [16, "#ffe066"]];
+let s = `<defs><clipPath id="left"><rect x="${cx - R - 2}" y="${cy - R - 2}" width="${R + 2}" height="${2 * R + 4}"/></clipPath>
+  <clipPath id="right"><rect x="${cx}" y="${cy - R - 2}" width="${R + 2}" height="${2 * R + 4}"/></clipPath></defs>
+  <g clip-path="url(#left)"><svg x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" viewBox="0 0 100 100">${inner(ART.earth())}</svg></g>
+  <g clip-path="url(#right)">${layers.map(([r, c]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="#3a2a1a" stroke-width="1.5"/>`).join("")}</g>
+  <line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="#3a2a1a" stroke-width="2"/>`;
+// leader lines: label (x=136, y) -> a point inside each layer
+const leaders = [[40, 58, -50], [160, 45, -25], [250, 25, 0], [368, 8, 20]];
+for (const [ly, r, deg] of leaders) {
+  const a = deg * Math.PI / 180, px = cx + r * Math.cos(a), py = cy + r * Math.sin(a);
+  s += `<path d="M134 ${ly} C ${cx + 70} ${ly}, ${px + 30} ${py}, ${px} ${py}" fill="none" stroke="#1f2430" stroke-width="1.8"/>
+        <circle cx="${px}" cy="${py}" r="2.6" fill="#1f2430"/>`;
+}
+document.getElementById("layersArt").innerHTML = s;
+</script>
+</body></html>
