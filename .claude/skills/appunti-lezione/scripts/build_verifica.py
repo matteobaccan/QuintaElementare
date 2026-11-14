@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build a 3-page quiz document from a verifica JSON file.
+"""Build a quiz document from a verifica JSON file.
 
-Page 1: 5 multiple-choice questions
-Page 2: 5 open questions with ruled answer lines
-        - or, if the file has "true_false" instead, true/false statements
-Page 3: answer key (correct letter / true-false + explanation, model answers)
+Page 1: multiple-choice questions (5 to 20)
+Next:   true/false statements (5 to 20) and/or open questions (5 to 20)
+Last:   answer key (correct letter / true-false + explanation, model answers)
 
 Usage:
-    python build_verifica.py verifica.json            # -> Verifica-<Title>.docx
-    python build_verifica.py verifica.json --pdf      # -> also .pdf
+    python build_verifica.py verifica.json                  # -> Verifica-<Title>.docx
+    python build_verifica.py verifica.json --pdf            # -> also .pdf
+    python build_verifica.py verifica.json --separate-key   # -> also Soluzioni-<Title>.docx
     python build_verifica.py verifica.json -o out.docx
 """
 
@@ -88,13 +88,12 @@ def load_quiz(path):
     tf = data.get("true_false") or []
     if not 5 <= len(mc) <= 20:
         errors.append("'multiple_choice' has %d items, expected 5 to 20" % len(mc))
-    if tf and op:
-        errors.append("use either 'open_questions' or 'true_false' for page 2, not both")
-    elif tf:
-        if not 5 <= len(tf) <= 20:
-            errors.append("'true_false' has %d items, expected 5 to 20" % len(tf))
-    elif len(op) != 5:
-        errors.append("'open_questions' has %d items, expected 5" % len(op))
+    if not tf and not op:
+        errors.append("provide 'true_false', 'open_questions', or both")
+    if tf and not 5 <= len(tf) <= 20:
+        errors.append("'true_false' has %d items, expected 5 to 20" % len(tf))
+    if op and not 5 <= len(op) <= 20:
+        errors.append("'open_questions' has %d items, expected 5 to 20" % len(op))
 
     for i, q in enumerate(tf, 1):
         if not q.get("statement"):
@@ -183,8 +182,8 @@ def _page_header(doc, lab, title, subtitle, page_title, with_fields):
     _para(doc, page_title, size=13, bold=True, before=2, after=2)
 
 
-def _page2(data):
-    return data.get("true_false") or data.get("open_questions") or []
+def _extra_count(data):
+    return len(data.get("true_false") or []) + len(data.get("open_questions") or [])
 
 
 def _cell_border(cell, sides=("top", "left", "bottom", "right"), size=8, color="555555"):
@@ -249,8 +248,7 @@ def _tf_table(doc, lab, items):
         _cell_border(cells[1], sides=("bottom",), size=4, color="DDDDDD")
 
 
-def build_docx(data, out_path):
-    lab = labels_for(data.get("language"))
+def _new_docx():
     doc = Document()
 
     normal = doc.styles["Normal"]
@@ -265,43 +263,17 @@ def build_docx(data, out_path):
         section.left_margin = Cm(2.0)
         section.right_margin = Cm(2.0)
 
+    return doc
+
+
+def _append_key_docx(doc, data, lab):
     title = data["title"]
     subtitle = data.get("subject", "")
-
-    # --- page 1: multiple choice ------------------------------------------
-    _page_header(doc, lab, title, subtitle, lab["mc_title"], with_fields=True)
-    _para(doc, lab["mc_hint"], size=10, italic=True, color="555555", after=8)
-
-    for i, q in enumerate(data["multiple_choice"], 1):
-        # keep_with_next: a question never splits from its options across pages
-        p = _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=2)
-        p.paragraph_format.keep_with_next = True
-        for j, opt in enumerate(q["options"]):
-            p = _para(doc, "%s) %s" % (OPTION_LETTERS[j], opt), size=11, indent=0.8, after=1)
-            p.paragraph_format.keep_with_next = j < len(q["options"]) - 1
-
-    # --- page 2: open questions, or true/false ----------------------------
-    doc.add_page_break()
-    if data.get("true_false"):
-        _page_header(doc, lab, title, subtitle, lab["tf_title"], with_fields=True)
-        _para(doc, lab["tf_hint"], size=10, italic=True, color="555555", after=8)
-        _tf_table(doc, lab, data["true_false"])
-    else:
-        _page_header(doc, lab, title, subtitle, lab["open_title"], with_fields=True)
-        _para(doc, lab["open_hint"], size=10, italic=True, color="555555", after=8)
-
-        for i, q in enumerate(data["open_questions"], 1):
-            _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=4)
-            for _ in range(int(q.get("lines", 3))):
-                _ruled(_para(doc, "", size=11, after=8, indent=0.3))
-
-    # --- page 3: answer key -----------------------------------------------
-    doc.add_page_break()
     _page_header(doc, lab, title, subtitle, lab["key_title"], with_fields=False)
     _para(doc, lab["key_note"], size=10, italic=True, color="555555", after=8)
 
-    # a long quiz gets a denser key, so that it still fits on one page
-    dense = len(data["multiple_choice"]) + len(_page2(data)) > 12
+    # a long quiz gets a denser key, so that it stays compact
+    dense = len(data["multiple_choice"]) + _extra_count(data) > 12
     hsize, tsize, gap = (9.5, 8.5, 0.5) if dense else (11, 10, 3)
 
     _para(doc, lab["key_mc"], size=12, bold=True, before=4, after=3)
@@ -325,16 +297,75 @@ def build_docx(data, out_path):
             tail = p.add_run("  -  " + q["explanation"])
             tail.font.size = Pt(tsize)
             tail.font.color.rgb = RGBColor.from_string("444444")
-    else:
+
+    if data.get("open_questions"):
+        oq_q_size = hsize if dense else 10
+        oq_a_size = tsize if dense else 10
+        oq_q_after = 0.5 if dense else 1
+        oq_a_after = 2 if dense else 5
         _para(doc, lab["key_open"], size=12, bold=True, before=10, after=3)
         for i, q in enumerate(data["open_questions"], 1):
-            _para(doc, "%d. %s" % (i, q["question"]), size=10, bold=True, after=1, indent=0.3)
-            _para(doc, q["model_answer"], size=10, color="444444", after=5, indent=0.6)
+            _para(doc, "%d. %s" % (i, q["question"]), size=oq_q_size, bold=True, after=oq_q_after, indent=0.3)
+            _para(doc, q["model_answer"], size=oq_a_size, color="444444", after=oq_a_after, indent=0.6)
 
-    total = len(data["multiple_choice"]) + len(_page2(data))
+    total = len(data["multiple_choice"]) + _extra_count(data)
     _para(doc, "%s ____ / %d %s" % (lab["score"], total, lab["points"]),
           size=10, italic=True, color="555555", before=3 if dense else 10, after=0)
 
+
+def build_docx(data, out_path):
+    lab = labels_for(data.get("language"))
+    doc = _new_docx()
+
+    title = data["title"]
+    subtitle = data.get("subject", "")
+
+    # --- multiple choice --------------------------------------------------
+    _page_header(doc, lab, title, subtitle, lab["mc_title"], with_fields=True)
+    _para(doc, lab["mc_hint"], size=10, italic=True, color="555555", after=8)
+
+    for i, q in enumerate(data["multiple_choice"], 1):
+        # keep_with_next: a question never splits from its options across pages
+        p = _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=2)
+        p.paragraph_format.keep_with_next = True
+        for j, opt in enumerate(q["options"]):
+            p = _para(doc, "%s) %s" % (OPTION_LETTERS[j], opt), size=11, indent=0.8, after=1)
+            p.paragraph_format.keep_with_next = j < len(q["options"]) - 1
+
+    # --- true/false -------------------------------------------------------
+    if data.get("true_false"):
+        doc.add_page_break()
+        _page_header(doc, lab, title, subtitle, lab["tf_title"], with_fields=True)
+        _para(doc, lab["tf_hint"], size=10, italic=True, color="555555", after=8)
+        _tf_table(doc, lab, data["true_false"])
+
+    # --- open questions ---------------------------------------------------
+    if data.get("open_questions"):
+        doc.add_page_break()
+        _page_header(doc, lab, title, subtitle, lab["open_title"], with_fields=True)
+        _para(doc, lab["open_hint"], size=10, italic=True, color="555555", after=8)
+
+        for i, q in enumerate(data["open_questions"], 1):
+            p = _para(doc, "%d. %s" % (i, q["question"]), size=11, bold=True, before=6, after=4)
+            p.paragraph_format.keep_with_next = True
+            n_lines = int(q.get("lines", 3))
+            for k in range(n_lines):
+                rp = _ruled(_para(doc, "", size=11, after=8, indent=0.3))
+                rp.paragraph_format.keep_with_next = k < n_lines - 1
+
+    # --- answer key -------------------------------------------------------
+    doc.add_page_break()
+    _append_key_docx(doc, data, lab)
+
+    doc.save(str(out_path))
+    return out_path
+
+
+def build_key_docx(data, out_path):
+    """Build a standalone DOCX containing only the answer key."""
+    lab = labels_for(data.get("language"))
+    doc = _new_docx()
+    _append_key_docx(doc, data, lab)
     doc.save(str(out_path))
     return out_path
 
@@ -343,14 +374,14 @@ def build_docx(data, out_path):
 # PDF (optional)
 # --------------------------------------------------------------------------
 
-def build_pdf(data, out_path):
+def _pdf_context(data):
     from xml.sax.saxutils import escape
 
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.lib.units import cm
-    from reportlab.platypus import (HRFlowable, PageBreak, Paragraph,
-                                    SimpleDocTemplate, Spacer, Table, TableStyle)
+    from reportlab.platypus import (Flowable, HRFlowable, KeepTogether, PageBreak,
+                                    Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle)
 
     lab = labels_for(data.get("language"))
     base = getSampleStyleSheet()["Normal"]
@@ -363,6 +394,7 @@ def build_pdf(data, out_path):
         "q": ParagraphStyle("q", base, fontName="Helvetica-Bold", fontSize=10.5, leading=14, spaceBefore=6, spaceAfter=2),
         "opt": ParagraphStyle("o", base, fontSize=10.5, leading=14, leftIndent=0.8 * cm, spaceAfter=1),
         "ans": ParagraphStyle("a", base, fontSize=10, leading=13, leftIndent=0.6 * cm, textColor="#444444", spaceAfter=5),
+        "ans_d": ParagraphStyle("ad", base, fontSize=8.5, leading=10.8, leftIndent=0.6 * cm, textColor="#444444", spaceAfter=2),
         "key": ParagraphStyle("k", base, fontSize=10.5, leading=14, leftIndent=0.3 * cm, spaceAfter=3),
     }
 
@@ -378,21 +410,101 @@ def build_pdf(data, out_path):
                 S["fields"]))
         story.append(Paragraph(escape(page_title), S["h2"]))
 
+    return {
+        "escape": escape, "A4": A4, "cm": cm, "base": base,
+        "ParagraphStyle": ParagraphStyle, "Flowable": Flowable,
+        "HRFlowable": HRFlowable, "KeepTogether": KeepTogether,
+        "PageBreak": PageBreak, "Paragraph": Paragraph,
+        "SimpleDocTemplate": SimpleDocTemplate, "Spacer": Spacer,
+        "Table": Table, "TableStyle": TableStyle,
+        "lab": lab, "S": S, "header": header,
+    }
+
+
+def _append_key_pdf(story, data, ctx):
+    escape = ctx["escape"]
+    Paragraph = ctx["Paragraph"]
+    ParagraphStyle = ctx["ParagraphStyle"]
+    Spacer = ctx["Spacer"]
+    cm = ctx["cm"]
+    lab = ctx["lab"]
+    S = ctx["S"]
+
+    ctx["header"](story, lab["key_title"], False)
+    story.append(Paragraph(escape(lab["key_note"]), S["hint"]))
+    # a long quiz gets a denser key, so that it stays compact
+    dense = len(data["multiple_choice"]) + _extra_count(data) > 12
+    key = ParagraphStyle("kd", S["key"], fontSize=9.3, leading=11.6, spaceAfter=1.5) if dense else S["key"]
+    small = 8.2 if dense else 9
+    story.append(Paragraph(escape(lab["key_mc"]), S["h2"]))
+    for i, q in enumerate(data["multiple_choice"], 1):
+        letter = OPTION_LETTERS[q["answer"]]
+        story.append(Paragraph(
+            "<b>%d. %s) %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
+                i, letter, escape(q["options"][q["answer"]]), small, escape(q["explanation"])),
+            key))
+    if data.get("true_false"):
+        story.append(Paragraph(escape(lab["key_tf"]), S["h2"]))
+        for i, q in enumerate(data["true_false"], 1):
+            story.append(Paragraph(
+                "<b>%d. %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
+                    i, lab["true"] if q["answer"] else lab["false"], small, escape(q["explanation"])),
+                key))
+    if data.get("open_questions"):
+        ans_style = S["ans_d"] if dense else S["ans"]
+        story.append(Paragraph(escape(lab["key_open"]), S["h2"]))
+        for i, q in enumerate(data["open_questions"], 1):
+            story.append(Paragraph("<b>%d. %s</b>" % (i, escape(q["question"])), key))
+            story.append(Paragraph(escape(q["model_answer"]), ans_style))
+
+    total = len(data["multiple_choice"]) + _extra_count(data)
+    story.append(Spacer(1, 0.4 * cm))
+    story.append(Paragraph(
+        "%s ____ / %d %s" % (lab["score"], total, lab["points"]), S["hint"]))
+
+
+def _save_pdf(story, data, out_path, ctx):
+    cm = ctx["cm"]
+    ctx["SimpleDocTemplate"](
+        str(out_path), pagesize=ctx["A4"],
+        topMargin=1.8 * cm, bottomMargin=1.8 * cm,
+        leftMargin=2.0 * cm, rightMargin=2.0 * cm,
+        title=data["title"], author="appunti-lezione",
+    ).build(story)
+    return out_path
+
+
+def build_pdf(data, out_path):
+    ctx = _pdf_context(data)
+    escape = ctx["escape"]
+    Paragraph = ctx["Paragraph"]
+    ParagraphStyle = ctx["ParagraphStyle"]
+    KeepTogether = ctx["KeepTogether"]
+    PageBreak = ctx["PageBreak"]
+    Spacer = ctx["Spacer"]
+    HRFlowable = ctx["HRFlowable"]
+    Table = ctx["Table"]
+    TableStyle = ctx["TableStyle"]
+    Flowable = ctx["Flowable"]
+    cm = ctx["cm"]
+    lab = ctx["lab"]
+    S = ctx["S"]
+    base = ctx["base"]
+    header = ctx["header"]
+
     story = []
     header(story, lab["mc_title"], True)
     story.append(Paragraph(escape(lab["mc_hint"]), S["hint"]))
-    from reportlab.platypus import KeepTogether
     for i, q in enumerate(data["multiple_choice"], 1):
         block = [Paragraph("%d. %s" % (i, escape(q["question"])), S["q"])]
         for j, opt in enumerate(q["options"]):
             block.append(Paragraph("%s) %s" % (OPTION_LETTERS[j], escape(opt)), S["opt"]))
         story.append(KeepTogether(block))
 
-    story.append(PageBreak())
     if data.get("true_false"):
+        story.append(PageBreak())
         header(story, lab["tf_title"], True)
         story.append(Paragraph(escape(lab["tf_hint"]), S["hint"]))
-        from reportlab.platypus import Flowable
 
         class TickBox(Flowable):
             """A small empty square to tick, the same size on every row."""
@@ -423,54 +535,30 @@ def build_pdf(data, out_path):
                  ("LINEBELOW", (0, 1), (-1, -1), 0.3, "#DDDDDD")]
         t.setStyle(TableStyle(style))
         story.append(t)
-    else:
+
+    if data.get("open_questions"):
+        story.append(PageBreak())
         header(story, lab["open_title"], True)
         story.append(Paragraph(escape(lab["open_hint"]), S["hint"]))
         for i, q in enumerate(data["open_questions"], 1):
-            story.append(Paragraph("%d. %s" % (i, escape(q["question"])), S["q"]))
+            block = [Paragraph("%d. %s" % (i, escape(q["question"])), S["q"])]
             for _ in range(int(q.get("lines", 3))):
-                story.append(Spacer(1, 0.55 * cm))
-                story.append(HRFlowable(width="100%", thickness=0.4, color="#AAAAAA"))
+                block.append(Spacer(1, 0.55 * cm))
+                block.append(HRFlowable(width="100%", thickness=0.4, color="#AAAAAA"))
+            story.append(KeepTogether(block))
 
     story.append(PageBreak())
-    header(story, lab["key_title"], False)
-    story.append(Paragraph(escape(lab["key_note"]), S["hint"]))
-    # a long quiz gets a denser key, so that it still fits on one page
-    dense = len(data["multiple_choice"]) + len(_page2(data)) > 12
-    key = ParagraphStyle("kd", S["key"], fontSize=9.3, leading=11.6, spaceAfter=1.5) if dense else S["key"]
-    small = 8.2 if dense else 9
-    story.append(Paragraph(escape(lab["key_mc"]), S["h2"]))
-    for i, q in enumerate(data["multiple_choice"], 1):
-        letter = OPTION_LETTERS[q["answer"]]
-        story.append(Paragraph(
-            "<b>%d. %s) %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
-                i, letter, escape(q["options"][q["answer"]]), small, escape(q["explanation"])),
-            key))
-    if data.get("true_false"):
-        story.append(Paragraph(escape(lab["key_tf"]), S["h2"]))
-        for i, q in enumerate(data["true_false"], 1):
-            story.append(Paragraph(
-                "<b>%d. %s</b><font size=%s color='#444444'> &ndash; %s</font>" % (
-                    i, lab["true"] if q["answer"] else lab["false"], small, escape(q["explanation"])),
-                key))
-    else:
-        story.append(Paragraph(escape(lab["key_open"]), S["h2"]))
-        for i, q in enumerate(data["open_questions"], 1):
-            story.append(Paragraph("<b>%d. %s</b>" % (i, escape(q["question"])), S["key"]))
-            story.append(Paragraph(escape(q["model_answer"]), S["ans"]))
+    _append_key_pdf(story, data, ctx)
 
-    total = len(data["multiple_choice"]) + len(_page2(data))
-    story.append(Spacer(1, 0.4 * cm))
-    story.append(Paragraph(
-        "%s ____ / %d %s" % (lab["score"], total, lab["points"]), S["hint"]))
+    return _save_pdf(story, data, out_path, ctx)
 
-    SimpleDocTemplate(
-        str(out_path), pagesize=A4,
-        topMargin=1.8 * cm, bottomMargin=1.8 * cm,
-        leftMargin=2.0 * cm, rightMargin=2.0 * cm,
-        title=data["title"], author="appunti-lezione",
-    ).build(story)
-    return out_path
+
+def build_key_pdf(data, out_path):
+    """Build a standalone PDF containing only the answer key."""
+    ctx = _pdf_context(data)
+    story = []
+    _append_key_pdf(story, data, ctx)
+    return _save_pdf(story, data, out_path, ctx)
 
 
 # --------------------------------------------------------------------------
@@ -482,12 +570,14 @@ def slugify(text):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Build a 3-page quiz document from a verifica JSON file.")
+        description="Build a quiz document from a verifica JSON file.")
     ap.add_argument("quiz_json", help="path to the verifica JSON file")
     ap.add_argument("-o", "--output",
                     help="output .docx path (default: Verifica-<Title>.docx next to the JSON)")
     ap.add_argument("--pdf", action="store_true",
                     help="also render a PDF with the same base name")
+    ap.add_argument("--separate-key", action="store_true",
+                    help="also save the answer key as Soluzioni-<Title>.docx (and .pdf with --pdf)")
     args = ap.parse_args()
 
     src = Path(args.quiz_json)
@@ -505,6 +595,15 @@ def main():
         pdf_path = docx_path.with_suffix(".pdf")
         build_pdf(data, pdf_path)
         print("PDF:  %s" % pdf_path)
+
+    if args.separate_key:
+        key_docx_path = src.parent / ("Soluzioni-%s.docx" % slugify(data["title"]))
+        build_key_docx(data, key_docx_path)
+        print("KEY DOCX: %s" % key_docx_path)
+        if args.pdf:
+            key_pdf_path = key_docx_path.with_suffix(".pdf")
+            build_key_pdf(data, key_pdf_path)
+            print("KEY PDF:  %s" % key_pdf_path)
 
 
 if __name__ == "__main__":

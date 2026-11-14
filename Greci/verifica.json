@@ -1,0 +1,233 @@
+{
+  "title": "The Greeks",
+  "subject": "History - Class 5 - From the Dark Age to the Hellenistic Age",
+  "language": "en",
+  "multiple_choice": [
+    {
+      "question": "Why is the period around 1200 BCE, after the Mycenaean palaces were destroyed, called the Dark Age?",
+      "options": [
+        "Because volcanic ash covered the sky for many years",
+        "Because people stopped writing and we know very little about it",
+        "Because the Persians conquered all the Greek villages",
+        "Because people lived only inside dark mountain caves"
+      ],
+      "answer": 1,
+      "explanation": "Poster 01 (1. Life after the Mycenaeans): people stopped writing and life was much simpler; it is called the Dark Age because we know very little about it."
+    },
+    {
+      "question": "In a Greek polis (city-state), what was the agora?",
+      "options": [
+        "A high hill with temples dedicated to the gods",
+        "The surrounding countryside used for farming",
+        "An open market and meeting place",
+        "A new settlement built across the sea"
+      ],
+      "answer": 2,
+      "explanation": "Poster 01 (3. The Birth of a New Civilization): the agora was the open market and meeting place, while the acropolis was the hill with temples."
+    },
+    {
+      "question": "Where was Magna Graecia located, and why did the Greeks found colonies there?",
+      "options": [
+        "In Southern Italy and Sicily, because the land was fertile and there were safe harbors",
+        "In Northern Italy, because there were high mountains and iron mines",
+        "In Egypt and Syria, because of the long royal roads",
+        "In Northern Greece, because there were no other cities"
+      ],
+      "answer": 0,
+      "explanation": "Poster 02 (The Magna Graecia): it was the area of Southern Italy and Sicily; the Greeks went there because the land was fertile, the sea was good for trade, and there were many safe harbors."
+    },
+    {
+      "question": "Which famous colony in Magna Graecia was founded by Sparta and was great for trade?",
+      "options": [
+        "Cumae",
+        "Croton",
+        "Sybaris",
+        "Tarentum"
+      ],
+      "answer": 3,
+      "explanation": "Poster 02 (Famous Colonies): Tarentum was a Spartan colony, great for trade."
+    },
+    {
+      "question": "Who created the Persian Empire around 550 BC, and how far did it stretch?",
+      "options": [
+        "Darius I, from Greece in the west to Babylon in the east",
+        "Cyrus the Great, from India in the east to Egypt in the west",
+        "Xerxes I, from Southern Italy to Northern Greece",
+        "Philip II, from Macedonia to Egypt and Syria"
+      ],
+      "answer": 1,
+      "explanation": "Poster 03 (The Persian Empire): around 550 BC, Cyrus the Great created the Persian Empire, stretching from India in the east to Egypt in the west and parts of Turkey."
+    },
+    {
+      "question": "How did the Persians treat the peoples they conquered?",
+      "options": [
+        "They forced everyone to abandon their gods and customs",
+        "They destroyed all cities and stopped all trade",
+        "They allowed them to keep their customs and religions if they paid taxes and obeyed Persian laws",
+        "They gave every city complete independence without paying taxes"
+      ],
+      "answer": 2,
+      "explanation": "Poster 03 (A Well-Organized Empire): conquered peoples could keep their own customs and religions as long as they paid taxes and obeyed Persian laws."
+    },
+    {
+      "question": "What happened right after the Greeks won the Battle of Marathon in 490 BC?",
+      "options": [
+        "A messenger named Pheidippides ran from Marathon to Athens to shout 'We have won!'",
+        "King Leonidas and 300 Spartans held a narrow mountain pass for 3 days",
+        "The Greek navy won a big sea fight at the Battle of Salamis",
+        "Athens and Sparta started fighting each other in the Peloponnesian War"
+      ],
+      "answer": 0,
+      "explanation": "Poster 04 (1. First Persian War, 490 BC): Pheidippides ran from Marathon to Athens to share the good news, inspiring today's marathon run."
+    },
+    {
+      "question": "Why were the Macedonians under King Philip II able to rise and conquer Greece?",
+      "options": [
+        "Because the Persians helped Philip II defeat Athens and Sparta",
+        "Because all Greek cities voted to make Philip II their 'King of kings'",
+        "Because a Greek traitor named Ephialtes showed Philip II a secret path",
+        "Because the Peloponnesian War between Athens and Sparta left both cities weak and undefended"
+      ],
+      "answer": 3,
+      "explanation": "Poster 04 (3. Ancient Macedonia): the Peloponnesian War (431-404 BCE) between Athens and Sparta left both cities weak and undefended, leading to the rise of Macedonia under King Philip II."
+    },
+    {
+      "question": "What were the 'sarissas' that King Philip II introduced into the Macedonian army?",
+      "options": [
+        "Fast warships used in the Battle of Salamis",
+        "Long spears used in the phalanx formation",
+        "War camels and horses used in battle",
+        "Fortified walls built around the acropolis"
+      ],
+      "answer": 1,
+      "explanation": "Poster 05 (Philip II - 1. A Stronger Army): Philip II reformed the army with long spears called sarissas and the phalanx formation (like a turtle shell of shields)."
+    },
+    {
+      "question": "Which famous philosopher tutored young Alexander the Great and planted in him a love for learning?",
+      "options": [
+        "Pythagoras",
+        "Leonidas",
+        "Aristotle",
+        "Ptolemy I"
+      ],
+      "answer": 2,
+      "explanation": "Poster 05 (Alexander the Great - Who was he?): Alexander III was tutored by the famous philosopher Aristotle."
+    },
+    {
+      "question": "What did Alexander the Great do to unite Greeks and Persians?",
+      "options": [
+        "He married Roxane, a Persian princess, and encouraged marriages between Greeks and Persians",
+        "He forced all Persians to move to Greece and wear Greek clothes",
+        "He divided his empire into three separate kingdoms before he died",
+        "He forbade people from traveling or trading between cities"
+      ],
+      "answer": 0,
+      "explanation": "Poster 06 (Alexander's Dream - 1. Uniting People): he married Roxane, a Persian princess, and encouraged marriages between Greeks and Persians."
+    },
+    {
+      "question": "During the Hellenistic Age, who ruled the Ptolemaic Kingdom in Egypt (with its capital at Alexandria)?",
+      "options": [
+        "Seleucus I",
+        "Antigonus",
+        "Cyrus the Great",
+        "Ptolemy I"
+      ],
+      "answer": 3,
+      "explanation": "Poster 06 (The Three Main Kingdoms): the Ptolemaic Kingdom in Egypt (capital: Alexandria) was ruled by Ptolemy I."
+    }
+  ],
+  "true_false": [
+    {
+      "statement": "The Dorians came from the north and brought iron tools and weapons, which were stronger than bronze.",
+      "answer": true,
+      "explanation": "Poster 01 (2. The Dorians): they were a nomadic group from the north and brought iron tools and weapons; iron was stronger than bronze."
+    },
+    {
+      "statement": "When the Greeks built a colony (apoikia), it was not independent and had to obey the mother city.",
+      "answer": false,
+      "explanation": "Poster 01 (4. The Great Greek Colonization): each colony (apoikia) was independent, even though it kept friendly ties and shared language, religion and festivals with the mother city."
+    },
+    {
+      "statement": "In Magna Graecia, Croton was famous for its rich and luxurious life, while Sybaris was the home of the philosopher Pythagoras.",
+      "answer": false,
+      "explanation": "Poster 02 (Famous Colonies): Sybaris was famous for its rich and luxurious life, while Croton was the home of the philosopher Pythagoras."
+    },
+    {
+      "statement": "Cumae was the first Greek colony in Italy, founded around 750 BCE.",
+      "answer": true,
+      "explanation": "Poster 02 (Famous Colonies): Cumae was the first colony in Italy, founded around 750 BCE."
+    },
+    {
+      "statement": "The Persians came from a land called Persia, which is today Iran.",
+      "answer": true,
+      "explanation": "Poster 03 (Who Were They?): the Persians were people from Persia, which is today Iran."
+    },
+    {
+      "statement": "Xerxes I attacked Greece in the First Persian War, while his father Darius I led the Second Persian War.",
+      "answer": false,
+      "explanation": "Poster 03 & 04: Darius I attacked Greece in the First Persian War (490 BC), while his son Xerxes I led the Second Persian War (480 BC)."
+    },
+    {
+      "statement": "The Battle of Thermopylae was a great sea fight won by the Greek navy.",
+      "answer": false,
+      "explanation": "Poster 04 (2. Second Persian War): Thermopylae was a narrow mountain pass held by King Leonidas and 300 Spartans; the big sea fight won by the Greek navy was the Battle of Salamis."
+    },
+    {
+      "statement": "During the Second Persian War (480 BC), the two rival cities of Sparta and Athens united against the common enemy.",
+      "answer": true,
+      "explanation": "Poster 04 (2. Second Persian War): for the first time, Sparta and Athens united against Xerxes I's invasion."
+    },
+    {
+      "statement": "In 338 BC, Philip II defeated Athens and Thebes at the Battle of Chaeronea and created the League of Corinth.",
+      "answer": true,
+      "explanation": "Poster 05 (Philip II - 3. The Battle of Chaeronea): in 338 BC he defeated Athens and Thebes, united most of Greece, and created the League of Corinth."
+    },
+    {
+      "statement": "Alexander the Great became king at 32 years old and died of old age in Pella.",
+      "answer": false,
+      "explanation": "Poster 05 (Alexander the Great): he was born in Pella, became king at only 20 years old, and died young at 32 in Babylon (323 BC)."
+    },
+    {
+      "statement": "After Alexander's death, Seleucus I ruled Egypt while Ptolemy I ruled Asia.",
+      "answer": false,
+      "explanation": "Poster 06 (The Three Main Kingdoms): Ptolemy I ruled the Ptolemaic Kingdom in Egypt, while Seleucus I ruled the Seleucid Kingdom in Asia (Syria and Mesopotamia)."
+    },
+    {
+      "statement": "To create a universal empire, Alexander built roads, libraries and schools so people could travel, trade and learn freely.",
+      "answer": true,
+      "explanation": "Poster 06 (Alexander's Dream - 3. Universal Empire): he built roads, libraries and schools so people could travel, trade and learn freely in peace."
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What were the four main parts of a Greek polis, and what was each part used for?",
+      "lines": 4,
+      "model_answer": "A Greek polis had four main parts: the acropolis (a high hill with temples for the gods), the town centre (with houses and streets), the agora (an open market and meeting place), and the fields (the surrounding countryside used for farming)."
+    },
+    {
+      "question": "Why did the Greeks leave their cities to found colonies in Magna Graecia, and what are two famous colonies they built there?",
+      "lines": 4,
+      "model_answer": "They left because there were too many people and not enough land, farmers needed more space, and cities wanted new markets to trade olive oil, wine and pottery. Southern Italy and Sicily had fertile land, a good sea for trade, and safe harbors. Famous colonies include Cumae, Sybaris, Croton, Tarentum, Elea, Syracuse, and Paestum."
+    },
+    {
+      "question": "Why was the Persian Empire considered well-organized, and why was its ruler called the 'King of kings'?",
+      "lines": 4,
+      "model_answer": "The Persian Empire was well-organized because it built long roads so messengers could bring news quickly, and it allowed conquered peoples to keep their customs and religions as long as they paid taxes and obeyed Persian laws. The ruler was called the 'King of kings' because he ruled over many different peoples and lands."
+    },
+    {
+      "question": "What happened at Thermopylae and Salamis during the Second Persian War (480 BC)?",
+      "lines": 4,
+      "model_answer": "At Thermopylae, King Leonidas and 300 Spartans (with about 7,000 Greeks) held a narrow pass for 3 days to delay the Persians before being betrayed by Ephialtes and fighting bravely to the end. At Salamis, the Greek navy won a decisive sea fight against the Persian fleet and turned the war around."
+    },
+    {
+      "question": "How did King Philip II make Macedonia strong, and what were the main achievements of his son Alexander the Great?",
+      "lines": 4,
+      "model_answer": "Philip II strengthened the army with long spears (sarissas) and the phalanx formation, used diplomacy (alliances and marriages), defeated Athens and Thebes at Chaeronea (338 BC), and created the League of Corinth. His son Alexander the Great became king at 20, never lost a battle, conquered Persia, Egypt, Asia and India, founded many cities called Alexandria, and spread Greek language and culture."
+    },
+    {
+      "question": "What were the three main ideas of Alexander's dream of a 'United World', and what happened to his empire after his death in 323 BC?",
+      "lines": 4,
+      "model_answer": "Alexander's three main ideas were: 1) Uniting people (rebuilding cities, founding Alexandria, marrying Roxane, encouraging Greek-Persian marriages); 2) Mixing culture (wearing Persian clothes and following Persian customs); 3) A universal empire (building roads, libraries and schools for free travel, trade and peace). After his death in 323 BC, his generals divided his empire into three main kingdoms (Ptolemaic in Egypt, Seleucid in Asia, Macedonian in Greece), starting the Hellenistic Age (323-30 BC)."
+    }
+  ]
+}

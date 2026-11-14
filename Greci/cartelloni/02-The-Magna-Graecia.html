@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>02 - The Magna Graecia</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @page { size: 210mm 297mm; margin: 0; }
+    .page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 1123px;
+      padding: 24px 28px 20px;
+    }
+    .colony-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 6px 0 0;
+    }
+    .colony-list li {
+      margin-bottom: 9px;
+      line-height: 1.32;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .dot-marker {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- Title -->
+  <div>
+    <div class="title" style="--bg: #ffe082; font-size: 34px; padding: 4px 36px 6px;">
+      THE MAGNA GRAECIA
+    </div>
+    <div class="center" style="margin-top: -4px; margin-bottom: 8px;">
+      <span class="chip" style="background: #e53935; color: #fff; font-size: 16px; padding: 3px 18px;">
+        Greeks in Italy
+      </span>
+    </div>
+  </div>
+
+  <!-- Top Row: What was it & Why there -->
+  <div class="row" style="margin-top: 10px;">
+    <div class="box grow" style="--c: #00acc1; --t: #80deea; flex: 1.15; padding: 22px 14px 14px;">
+      <span class="tag">WHAT WAS IT?</span>
+      <p style="font-size: 16px; line-height: 1.38;">
+        The <b>Magna Graecia</b> was the area of <span class="hlb">Southern Italy and Sicily</span> where the Greeks founded colonies.
+      </p>
+      <p style="font-size: 15px; color: #006064; font-weight: 600; margin-top: 8px;">
+        (Magna Graecia = GREAT GREECE)
+      </p>
+    </div>
+
+    <div class="box grow" style="--c: #7cb342; --t: #c8e6c9; flex: 1; padding: 22px 14px 14px;">
+      <span class="tag">WHY THERE?</span>
+      <ul style="font-size: 15.5px; line-height: 1.4; padding-left: 16px;">
+        <li>The <span class="hlg">land was fertile</span></li>
+        <li>The sea was good for trade</li>
+        <li>There were many <span class="hl">safe harbors</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Middle Row: Famous Colonies + Map -->
+  <div class="row" style="margin-top: 18px; align-items: center;">
+    <div class="box" style="--c: #f06292; --t: #f8bbd0; flex: 1.3; padding: 24px 16px 16px;">
+      <span class="tag">FAMOUS COLONIES</span>
+      <ul class="colony-list" style="font-size: 14.8px;">
+        <li>
+          <span class="dot-marker" style="background: #b71c1c;"></span>
+          <span><b style="color: #b71c1c;">CUMAE</b> &#x2794; The first colony, about <span class="hl">750 BCE</span></span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #e65100;"></span>
+          <span><b style="color: #e65100;">SYBARIS</b> &#x2794; Famous for rich and luxurious life</span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #004d40;"></span>
+          <span><b style="color: #004d40;">CROTON</b> &#x2794; Home of the philosopher <span class="hlg">Pythagoras</span></span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #0d47a1;"></span>
+          <span><b style="color: #0d47a1;">TARENTUM</b> &#x2794; A Spartan colony, great for trade</span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #0d47a1;"></span>
+          <span><b style="color: #0d47a1;">ELEA</b> &#x2794; A city of philosophers</span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #0d47a1;"></span>
+          <span><b style="color: #0d47a1;">SYRACUSE</b> &#x2794; One of richest &amp; most powerful cities</span>
+        </li>
+        <li>
+          <span class="dot-marker" style="background: #b71c1c;"></span>
+          <span><b style="color: #b71c1c;">PAESTUM</b> &#x2794; Important trade city with <span class="hlp">magnificent temples</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Map on right -->
+    <div class="center" style="flex: 1.25; display: flex; align-items: center; justify-content: center;">
+      <i class="art" data-art="map_magna_graecia" style="width: 350px;"></i>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Did you know + Ship -->
+  <div class="row" style="margin-top: 18px; align-items: center;">
+    <div class="box" style="--c: #8e24aa; --t: #e1bee7; flex: 1.1; min-height: 180px; display: flex; flex-direction: column; justify-content: center; padding: 20px 18px;">
+      <span class="tag">DID YOU KNOW?</span>
+      <p style="font-size: 21px; line-height: 1.45; color: #4a148c; font-family: 'Fredoka';">
+        Some colonies became <span class="hlp">richer</span> than their mother cities in Greece!
+      </p>
+    </div>
+
+    <div class="center" style="flex: 1.3;">
+      <i class="art" data-art="ship" style="width: 360px;"></i>
+    </div>
+  </div>
+</div>
+<script src="art.js"></script>
+</body>
+</html>

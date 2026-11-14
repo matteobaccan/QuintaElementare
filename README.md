@@ -1,5 +1,7 @@
 # QuintaElementare
 
+![QuintaElementare Banner](assets/repo-banner.png)
+
 Appunti di scuola primaria che partono da una foto e diventano materiale di
 studio utilizzabile: il **cartellone rifatto** (uguale all'originale, ma
 pulito e leggibile) al posto della foto storta, e una **verifica** pronta da
@@ -27,13 +29,15 @@ tre tipi di file:
 |---|---|---|
 | **Origine** | `TheUniverse.jpeg` | La foto del cartellone scritto a mano |
 | **Fonte di verità** | `appunti.json`, `verifica.json` | Scritti a mano, si modificano solo questi |
-| **Generati** | `Appunti-*.pdf`, `Appunti-*.png`, `appunti.md`, `Verifica-*.docx`, `Verifica-*.pdf` | Riscritti a ogni esecuzione |
+| **Generati** | `Appunti-*.pdf`, `Appunti-*.png`, `appunti.md`, `Verifica-*.docx`, `Verifica-*.pdf`, `Soluzioni-*.docx`, `Soluzioni-*.pdf` | Riscritti a ogni esecuzione |
 
 **I file generati non vanno modificati a mano**: la prossima esecuzione degli
 script cancella le modifiche. Se una domanda non convince o una frase è
 sbagliata, si corregge il JSON e si rigenera.
 
 ## Il flusso
+
+![Flusso del progetto QuintaElementare](assets/project-workflow.png)
 
 1. **Foto** dei cartelloni o degli schemi disegnati in classe (anche più d'una).
 2. Il modello **legge ogni immagine** e ne trascrive il contenuto in
@@ -43,11 +47,11 @@ sbagliata, si corregge il JSON e si rigenera.
    `<lezione>/cartelloni/`, esportato in PNG e PDF da `render.py` (modello in
    `.claude/skills/appunti-lezione/templates/cartelloni/`).
 4. Il modello **chiede quante domande** fare per tipo (scelta multipla 5-20;
-   poi 5 aperte oppure 5-20 vero/falso) e le scrive in `verifica.json`, con
-   soluzioni e spiegazioni.
-5. `build_verifica.py` produce la **verifica**: scelta multipla, poi aperte con
-   le righe per rispondere o vero/falso con le caselle, poi le soluzioni per
-   chi corregge.
+   poi vero/falso 5-20 e/o domande aperte 5-20) e le scrive in `verifica.json`,
+   con soluzioni e spiegazioni.
+5. `build_verifica.py` produce la **verifica**: scelta multipla, poi vero/falso
+   con le caselle e/o aperte con le righe per rispondere, poi le soluzioni per
+   chi corregge (esportabili anche in un file separato con `--separate-key`).
 
 La regola che tiene insieme tutto: la verifica deve poter essere superata
 leggendo *solo* quegli appunti. Nessuna domanda richiede nozioni che non stanno
@@ -71,7 +75,7 @@ Dalla radice del repo:
 # poster ridisegnato: PDF + PNG + appunti.md
 python .claude/skills/appunti-lezione/scripts/build_appunti.py TheUniverse/appunti.json
 
-# verifica di 3 pagine: DOCX + PDF
+# verifica: DOCX + PDF (e soluzioni in un file a parte con --separate-key)
 python .claude/skills/appunti-lezione/scripts/build_verifica.py TheUniverse/verifica.json --pdf
 ```
 
@@ -80,11 +84,12 @@ Gli output nascono sempre accanto al JSON. Entrambi gli script accettano `-h`.
 Opzioni utili:
 
 - `build_appunti.py --dpi 300` per un PNG da stampa, `--no-png`, `--no-md`
-- `build_verifica.py --pdf` per affiancare il PDF al DOCX, `-o` per il nome file
+- `build_verifica.py --pdf` per affiancare il PDF al DOCX, `--separate-key` per salvare anche `Soluzioni-<Titolo>.docx`/`.pdf` a parte, `-o` per il nome file
 
 Gli script validano l'input e si fermano con un messaggio esplicito: la verifica
-richiede esattamente 5 domande per tipo e avvisa se la risposta corretta è
-sempre la stessa lettera.
+richiede da 5 a 20 domande per ogni sezione presente (`multiple_choice`,
+`true_false`, `open_questions`), avvisa se la risposta corretta è sempre la
+stessa lettera e segnala se le frasi vero/falso non sono bilanciate.
 
 ## Aggiungere una lezione
 
@@ -102,3 +107,4 @@ italiano.
 |---|---|---|
 | [`TheUniverse/`](TheUniverse/) | Universo, big bang, dimensioni e anni luce | Inglese (CLIL) |
 | [`SistemaSolare/`](SistemaSolare/) | Sistema solare, galassie e corpi celesti, la Terra, la Luna, la gravità (5 cartelloni, rifatti uno a uno in `cartelloni/`) | Inglese (CLIL) |
+| [`Greci/`](Greci/) | Storia greca: Dark Age, Dori, Polis, Colonizzazione, Magna Grecia, Persiani, Guerre Persiane, Filippo II, Alessandro Magno, Età Ellenistica (6 cartelloni rifatti uno a uno in `cartelloni/`, verifica con 12 scelta multipla + 12 vero/falso + 6 aperte e foglio soluzioni separato) | Inglese (CLIL) |
