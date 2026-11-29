@@ -14,12 +14,17 @@ che vive dentro questo repo e si attiva da sola quando si lavora qui.
 
 ```
 QuintaElementare/
-├── .claude/skills/appunti-lezione/   la skill: istruzioni + due script Python
+├── .claude/skills/appunti-lezione/   la skill: istruzioni, script Python e modelli
 │   ├── SKILL.md
-│   └── scripts/
-│       ├── build_appunti.py          appunti.json  -> poster PDF + PNG + markdown
-│       └── build_verifica.py         verifica.json -> verifica DOCX + PDF
-└── TheUniverse/                      una lezione = una cartella
+│   ├── scripts/
+│   │   ├── build_appunti.py          appunti.json  -> poster riassuntivo PDF + PNG + markdown
+│   │   └── build_verifica.py         verifica.json -> verifica DOCX + PDF
+│   └── templates/cartelloni/         modello HTML/SVG e script di rendering
+│       ├── style.css
+│       ├── art.js
+│       └── render.py                 cartelloni/*.html -> PNG + Cartelloni-rifatti.pdf
+├── assets/                           immagini del README (banner e diagramma del flusso)
+└── <lezione>/                        una lezione = una cartella (es. TheUniverse/, SistemaSolare/, Greci/, spartani/, Electrical Energy/, life in ancient grece/)
 ```
 
 Ogni lezione sta in una cartella con il nome dell'argomento. Dentro convivono
@@ -27,9 +32,9 @@ tre tipi di file:
 
 | | File | |
 |---|---|---|
-| **Origine** | `TheUniverse.jpeg` | La foto del cartellone scritto a mano |
-| **Fonte di verità** | `appunti.json`, `verifica.json` | Scritti a mano, si modificano solo questi |
-| **Generati** | `Appunti-*.pdf`, `Appunti-*.png`, `appunti.md`, `Verifica-*.docx`, `Verifica-*.pdf`, `Soluzioni-*.docx`, `Soluzioni-*.pdf` | Riscritti a ogni esecuzione |
+| **Origine** | `TheUniverse.jpeg`, `WhatsApp Image ...jpeg` | Le foto dei cartelloni scritti a mano |
+| **Fonte di verità** | `cartelloni/*.html`, `appunti.json`, `verifica.json` | Scritti a mano, si modificano solo questi |
+| **Generati** | `NN-*-rifatto.png`, `Cartelloni-rifatti.pdf`, `Appunti-*.pdf`, `Appunti-*.png`, `appunti.md`, `Verifica-*.docx`, `Verifica-*.pdf`, `Soluzioni-*.docx`, `Soluzioni-*.pdf` | Riscritti a ogni esecuzione |
 
 **I file generati non vanno modificati a mano**: la prossima esecuzione degli
 script cancella le modifiche. Se una domanda non convince o una frase è
@@ -65,14 +70,22 @@ Python 3 (testato su 3.11) e tre librerie:
 pip install python-docx reportlab pymupdf
 ```
 
-`pymupdf` serve solo per il PNG del poster: senza, usa `--no-png`.
+`pymupdf` serve per il PNG del poster riassuntivo (`build_appunti.py`, facoltativo
+con `--no-png`) e per unire le pagine di `Cartelloni-rifatti.pdf` in `render.py`.
+
+Per esportare i cartelloni HTML con `render.py` servono inoltre Google Chrome o
+Microsoft Edge (in modalità headless) e una connessione internet per caricare i
+font Google (`Andika` e `Fredoka`).
 
 ## Uso
 
 Dalla radice del repo:
 
 ```bash
-# poster ridisegnato: PDF + PNG + appunti.md
+# cartelloni ridisegnati: PNG + Cartelloni-rifatti.pdf (aggiungi es. 03-*.html per un solo file)
+python SistemaSolare/cartelloni/render.py
+
+# poster riassuntivo: PDF + PNG + appunti.md
 python .claude/skills/appunti-lezione/scripts/build_appunti.py TheUniverse/appunti.json
 
 # verifica: DOCX + PDF (e soluzioni in un file a parte con --separate-key)
@@ -108,3 +121,6 @@ italiano.
 | [`TheUniverse/`](TheUniverse/) | Universo, big bang, dimensioni e anni luce | Inglese (CLIL) |
 | [`SistemaSolare/`](SistemaSolare/) | Sistema solare, galassie e corpi celesti, la Terra, la Luna, la gravità (5 cartelloni, rifatti uno a uno in `cartelloni/`) | Inglese (CLIL) |
 | [`Greci/`](Greci/) | Storia greca: Dark Age, Dori, Polis, Colonizzazione, Magna Grecia, Persiani, Guerre Persiane, Filippo II, Alessandro Magno, Età Ellenistica (6 cartelloni rifatti uno a uno in `cartelloni/`, verifica con 12 scelta multipla + 12 vero/falso + 6 aperte e foglio soluzioni separato) | Inglese (CLIL) |
+| [`spartani/`](spartani/) | Sparta ("The city of warriors": posizione, addestramento, governo oligarchico, stile di vita) e Atene ("The city of knowledge": democrazia, cittadini, educazione, cultura e Partenone) (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`Electrical Energy/`](Electrical%20Energy/) | Energia elettrica: definizione, ambra ed elettricità statica, pila di Alessandro Volta (1799), dalla centrale elettrica a casa, usi quotidiani, trasformazioni di energia, molecole/atomi/elettroni, conduttori e isolanti (1 cartellone rifatto in `cartelloni/`, sia in inglese sia tradotto in italiano) | Inglese (CLIL) + Italiano |
+| [`life in ancient grece/`](life%20in%20ancient%20grece/) | Vita nell'antica Grecia: la casa greca (`atrium`, famiglie ricche e povere, luce e sicurezza) e le stanze (`Thalamos`, `Andron`, `Gynaikonitis`, `Apotheke`) (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |

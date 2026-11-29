@@ -1,0 +1,107 @@
+{
+  "title": "Electrical Energy",
+  "subject": "Science - Class 5",
+  "accent": "#F2C81E",
+  "layout": { "orientation": "portrait", "columns": 2 },
+  "keywords_label": "KEYWORDS TO REMEMBER",
+  "keywords": [
+    "movement of electrons",
+    "amber",
+    "static electricity",
+    "Alessandro Volta",
+    "1799",
+    "power plants",
+    "electricity grid",
+    "heat",
+    "light",
+    "movement",
+    "molecules",
+    "atoms",
+    "protons",
+    "neutrons",
+    "electrons",
+    "conductors",
+    "insulators"
+  ],
+  "sections": [
+    {
+      "heading": "WHAT IS IT?",
+      "color": "#B39DDB",
+      "blocks": [
+        { "type": "text", "text": "Electrical energy is a form of energy created by the **movement of electrons**." },
+        { "type": "caption", "text": "Disegno: una lampadina gialla accesa." }
+      ]
+    },
+    {
+      "heading": "IN NATURE",
+      "color": "#2BA6B5",
+      "blocks": [
+        { "type": "list", "items": [
+          "Known since ancient times.",
+          "From **amber** (a tree resin) we learn that it can attract small objects when it is rubbed (static electricity)."
+        ] }
+      ]
+    },
+    {
+      "heading": "THE FIRST BATTERY",
+      "color": "#F6B26B",
+      "blocks": [
+        { "type": "list", "items": [
+          "In 1799, **Alessandro Volta** invented the first electric battery.",
+          "It could produce electricity."
+        ] },
+        { "type": "caption", "text": "Disegno: la pila di Volta (dischi impilati tra tre asticelle, base e coperchio arancioni)." }
+      ]
+    },
+    {
+      "heading": "FROM THE POWER PLANT TO YOUR HOME",
+      "color": "#A9BF7A",
+      "blocks": [
+        { "type": "flow", "steps": ["power plant", "pylons", "home"], "caption": "Disegno: centrale elettrica, tralicci, casa, uniti da frecce." },
+        { "type": "text", "text": "Electricity is produced in **power plants**, travels through the **electricity grid** (copper wires) and reaches our homes." }
+      ]
+    },
+    {
+      "heading": "IN OUR DAILY LIFE",
+      "color": "#F7DC4F",
+      "blocks": [
+        { "type": "text", "text": "We use electricity for many things: light bulbs, TV, fridge, PC, etc." },
+        { "type": "caption", "text": "Disegno: una lampada da tavolo." }
+      ]
+    },
+    {
+      "heading": "IT CAN CHANGE FORM",
+      "color": "#4CAF50",
+      "blocks": [
+        { "type": "text", "text": "Electrical energy can turn into other forms of energy, for example:" },
+        { "type": "list", "items": [
+          "**heat** (an iron)",
+          "**light** (a light bulb)",
+          "**movement** (a machine)"
+        ] },
+        { "type": "caption", "text": "Disegno: una lavatrice." }
+      ]
+    },
+    {
+      "heading": "MOLECULES, ATOMS AND ELECTRONS",
+      "color": "#B39DDB",
+      "blocks": [
+        { "type": "list", "items": [
+          "All matter is made of **molecules**.",
+          "Molecules are made of **atoms**.",
+          "An atom has a nucleus with **protons** (+) and **neutrons** (no charge), and **electrons** (-) that move around it."
+        ] },
+        { "type": "caption", "text": "Disegno: un atomo, con il nucleo al centro e gli elettroni sulle orbite." }
+      ]
+    },
+    {
+      "heading": "CONDUCTORS AND INSULATORS",
+      "color": "#A9BF7A",
+      "blocks": [
+        { "type": "text", "text": "**Conductors**: let the electrons flow (e.g. copper, metals, water)." },
+        { "type": "text", "text": "**Insulators**: don't let the electrons flow (e.g. plastic, wood, glass, ceramics)." },
+        { "type": "caption", "text": "Disegni: un cavo azzurro e un cavo rosso con i fili di rame che escono." }
+      ]
+    }
+  ]
+}

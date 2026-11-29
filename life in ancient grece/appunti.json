@@ -1,0 +1,121 @@
+{
+  "title": "Life in Ancient Greece - The House",
+  "subject": "History - Class 5",
+  "accent": "#F6C915",
+  "layout": { "orientation": "portrait", "columns": 2 },
+  "keywords_label": "KEYWORDS TO REMEMBER",
+  "keywords": [
+    "central courtyard",
+    "atrium",
+    "light",
+    "fresh air",
+    "rich families",
+    "poor families",
+    "windows",
+    "oil lamps",
+    "Thalamos",
+    "Andron",
+    "symposia",
+    "Gynaikonitis",
+    "Apotheke"
+  ],
+  "sections": [
+    {
+      "heading": "THE GREEK HOUSE",
+      "color": "#F3EC97",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Greek houses were built around a **central courtyard**, called **the ATRIUM**",
+            "Families spent most of their time there",
+            "It was an open space that brought **light** and **fresh air** into the house"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "RICH FAMILIES",
+      "color": "#B9DDB3",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Bigger houses",
+            "Many rooms",
+            "Painted walls and mosaics",
+            "Sometimes private baths",
+            "Beautiful furniture (wood and bronze)"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "POOR FAMILIES",
+      "color": "#DF3D52",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Small houses",
+            "Often one or two rooms",
+            "Made of mud bricks and straw",
+            "Little furniture",
+            "No decorations"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "LIGHT AND SAFETY",
+      "color": "#F2931E",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Houses often had no windows on the street for safety and privacy",
+            "Light came from the courtyard or oil lamps"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "THE ROOMS",
+      "color": "#139AA3",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "**THALAMOS** - Bedroom: A small and simple room for sleeping"
+        },
+        {
+          "type": "caption",
+          "text": "Disegno: un letto di legno con cuscino bianco e coperta arancione."
+        },
+        {
+          "type": "text",
+          "text": "**ANDRON** - Men's room: Used for banquets (symposia) only for men. Men listened to music and talked about politics"
+        },
+        {
+          "type": "caption",
+          "text": "Disegno: una lira greca tra due rami d'ulivo o alloro."
+        },
+        {
+          "type": "text",
+          "text": "**GYNAIKONITIS** - Women's room: Where women worked, made clothes and stayed with their children"
+        },
+        {
+          "type": "caption",
+          "text": "Disegno: un cesto intrecciato con gomitoli di lana."
+        },
+        {
+          "type": "text",
+          "text": "**APOTHEKE** - Store room: Used to store food, wine, oil and tools"
+        },
+        {
+          "type": "caption",
+          "text": "Disegno: una brocca/anfora di terracotta marrone."
+        }
+      ]
+    }
+  ]
+}

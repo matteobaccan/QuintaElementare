@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>01 - Life in Ancient Greece</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 28px 22px;
+      font-size: 16px;
+      line-height: 1.32;
+      color: #1f2430;
+    }
+
+    /* ---- header: golden-yellow ribbon banner + THE HOUSE ---- */
+    .header {
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .ribbon {
+      display: inline-block;
+      position: relative;
+      padding: 5px 52px 7px;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 36px;
+      letter-spacing: 0.6px;
+      color: #1f2430;
+      background: #f6c915;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%);
+      line-height: 1.1;
+    }
+
+    .sub-title {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: 1.4px;
+      color: #1f2430;
+      margin-top: 3px;
+    }
+
+    /* ---- top section: The Greek House -> arrows -> Rich / Poor boxes ---- */
+    .top-section {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .house-intro {
+      flex: 0 0 284px;
+      padding-top: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 18px 4px;
+      border-radius: 14px;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: 0.4px;
+      color: #1f2430;
+    }
+
+    .house-intro .pill {
+      background: #f3ec97;
+      margin-bottom: 10px;
+    }
+
+    .house-intro ul {
+      padding-left: 18px;
+    }
+
+    .house-intro li {
+      margin-bottom: 6px;
+    }
+
+    .house-intro li::marker {
+      color: #1f2430;
+    }
+
+    .hl {
+      background: linear-gradient(transparent 10%, #f7c927 10%, #f7c927 92%, transparent 92%);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    .arrows-col {
+      flex: 0 0 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arrows-col svg {
+      width: 56px;
+      height: 220px;
+      overflow: visible;
+    }
+
+    .families-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-top: 12px;
+    }
+
+    .families-col .box {
+      padding: 18px 14px 10px;
+    }
+
+    .families-col .tag {
+      top: -16px;
+      left: 14px;
+      font-size: 18px;
+      padding: 1px 16px 3px;
+      border-radius: 12px;
+      color: #1f2430;
+    }
+
+    .families-col li {
+      margin-bottom: 2px;
+    }
+
+    /* ---- middle section: Light and safety ---- */
+    .light-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .light-section .pill {
+      flex: 0 0 auto;
+      background: #f2931e;
+      padding: 4px 20px 5px;
+      font-size: 19px;
+    }
+
+    .teal-list {
+      flex: 1;
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .teal-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 4px;
+    }
+
+    .teal-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .teal-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #169aa3;
+    }
+
+    /* ---- bottom section: THE ROOMS ---- */
+    .rooms-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rooms-pill {
+      align-self: flex-start;
+      background: #139aa3;
+      color: #1f2430;
+      padding: 4px 28px 5px;
+      border-radius: 999px;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      letter-spacing: 0.7px;
+      margin-bottom: 2px;
+    }
+
+    .room-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .room-art {
+      flex: 0 0 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-text {
+      flex: 1;
+    }
+
+    .room-name {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 17.5px;
+      letter-spacing: 0.3px;
+      color: #1f2430;
+      margin-bottom: 1px;
+    }
+
+    .room-desc {
+      margin: 0;
+      font-size: 15.8px;
+      line-height: 1.28;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="ribbon">Life in Ancient Greece</div>
+      <div class="sub-title">THE HOUSE</div>
+    </div>
+
+    <!-- Top section -->
+    <div class="top-section">
+      <div class="house-intro">
+        <div class="pill">The Greek House</div>
+        <ul>
+          <li>Greek houses were built around a <span class="hl">central courtyard,</span> called <span class="hl">the ATRIUM</span></li>
+          <li>Families spent most of their time there</li>
+          <li>It was an open space that brought <span class="hl">light</span> and <span class="hl">fresh air</span> into the house</li>
+        </ul>
+      </div>
+
+      <div class="arrows-col">
+        <svg viewBox="0 0 60 220">
+          <!-- Arrow up-right to RICH FAMILIES -->
+          <path d="M 4 86 L 52 38" fill="none" stroke="#1f2430" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 40 39 L 53 37 L 50 50" fill="none" stroke="#1f2430" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Arrow down-right to POOR FAMILIES -->
+          <path d="M 6 126 L 52 178" fill="none" stroke="#1f2430" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 51 166 L 53 179 L 40 176" fill="none" stroke="#1f2430" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="families-col">
+        <div class="box" style="--c: #b9ddb3; --t: #c4e2be;">
+          <span class="tag">RICH FAMILIES</span>
+          <ul>
+            <li>Bigger houses</li>
+            <li>Many rooms</li>
+            <li>Painted walls and mosaics</li>
+            <li>Sometimes private baths</li>
+            <li>Beautiful furniture (wood and bronze)</li>
+          </ul>
+        </div>
+
+        <div class="box" style="--c: #df3d52; --t: #e65568;">
+          <span class="tag">POOR FAMILIES</span>
+          <ul>
+            <li>Small houses</li>
+            <li>Often one or two rooms</li>
+            <li>Made of mud bricks and straw</li>
+            <li>Little furniture</li>
+            <li>No decorations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle section -->
+    <div class="light-section">
+      <div class="pill">Light and safety</div>
+      <ul class="teal-list">
+        <li>Houses often had no windows on the street for safety and privacy</li>
+        <li>Light came from the courtyard or oil lamps</li>
+      </ul>
+    </div>
+
+    <!-- Bottom section: THE ROOMS -->
+    <div class="rooms-section">
+      <div class="rooms-pill">THE ROOMS</div>
+
+      <!-- 1. THALAMOS -->
+      <div class="room-row">
+        <div class="room-art">
+          <!-- Wooden bed in 3/4 view with white pillow & orange blanket -->
+          <svg viewBox="0 0 120 76" style="width: 106px;">
+            <!-- Legs & frame underbed -->
+            <path d="M12 36 L12 66 M18 39 L18 63 M68 58 L68 72 M108 42 L108 56" stroke="#2b231d" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Wooden legs -->
+            <rect x="10" y="34" width="6" height="31" rx="1.5" fill="#9e6835" stroke="#2b231d" stroke-width="2"/>
+            <rect x="104" y="25" width="6" height="30" rx="1.5" fill="#8c592b" stroke="#2b231d" stroke-width="2"/>
+            <!-- Back wooden side rail -->
+            <polygon points="16,38 56,22 56,28 16,44" fill="#8c592b" stroke="#2b231d" stroke-width="1.8" stroke-linejoin="round"/>
+            <!-- Headboard (left) -->
+            <polygon points="12,35 48,18 48,40 12,56" fill="#a8703b" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Headboard top cap & post -->
+            <rect x="44" y="13" width="6" height="28" rx="1.5" fill="#9e6835" stroke="#2b231d" stroke-width="1.8"/>
+            <!-- Mattress base -->
+            <polygon points="16,44 56,28 104,40 66,58" fill="#f7f4ec" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Pillow -->
+            <path d="M22 40 C26 33 43 27 52 31 C55 34 49 41 37 44 C29 46 21 44 22 40 Z" fill="#ffffff" stroke="#2b231d" stroke-width="1.8"/>
+            <!-- Orange blanket draped over lower half -->
+            <path d="M40 46 C50 40 64 34 74 33 L104 40 L104 49 L68 64 L40 53 Z" fill="#e5974b" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M40 46 Q56 50 68 57 Q86 48 104 40" fill="none" stroke="#c87930" stroke-width="1.6"/>
+            <!-- Front wooden bed frame & footboard -->
+            <polygon points="16,52 68,64 68,70 16,58" fill="#a8703b" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="68,64 106,46 106,52 68,70" fill="#8c592b" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="65" y="45" width="6" height="27" rx="1.5" fill="#9e6835" stroke="#2b231d" stroke-width="2"/>
+            <!-- Footboard rail -->
+            <polygon points="69,50 105,34 105,46 69,62" fill="#a8703b" stroke="#2b231d" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="room-text">
+          <div class="room-name">THALAMOS - Bedroom</div>
+          <p class="room-desc">A small and simple room for sleeping</p>
+        </div>
+      </div>
+
+      <!-- 2. ANDRON -->
+      <div class="room-row">
+        <div class="room-art">
+          <!-- Greek lyre flanked by two curved olive/laurel branches -->
+          <svg viewBox="0 0 120 76" style="width: 106px;">
+            <!-- Left laurel branch -->
+            <path d="M30 62 C18 54 12 38 18 18" fill="none" stroke="#3c5a2c" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="#6d9950" stroke="#2e4720" stroke-width="1.4">
+              <ellipse cx="14" cy="48" rx="6" ry="3" transform="rotate(-25 14 48)"/>
+              <ellipse cx="24" cy="52" rx="6" ry="3" transform="rotate(35 24 52)"/>
+              <ellipse cx="11" cy="36" rx="6" ry="3" transform="rotate(-15 11 36)"/>
+              <ellipse cx="21" cy="39" rx="6" ry="3" transform="rotate(30 21 39)"/>
+              <ellipse cx="12" cy="24" rx="5.5" ry="2.8" transform="rotate(-10 12 24)"/>
+              <ellipse cx="22" cy="26" rx="5.5" ry="2.8" transform="rotate(35 22 26)"/>
+            </g>
+            <!-- Right laurel branch -->
+            <path d="M90 62 C102 54 108 38 102 18" fill="none" stroke="#3c5a2c" stroke-width="2.2" stroke-linecap="round"/>
+            <g fill="#6d9950" stroke="#2e4720" stroke-width="1.4">
+              <ellipse cx="106" cy="48" rx="6" ry="3" transform="rotate(25 106 48)"/>
+              <ellipse cx="96" cy="52" rx="6" ry="3" transform="rotate(-35 96 52)"/>
+              <ellipse cx="109" cy="36" rx="6" ry="3" transform="rotate(15 109 36)"/>
+              <ellipse cx="99" cy="39" rx="6" ry="3" transform="rotate(-30 99 39)"/>
+              <ellipse cx="108" cy="24" rx="5.5" ry="2.8" transform="rotate(10 108 24)"/>
+              <ellipse cx="98" cy="26" rx="5.5" ry="2.8" transform="rotate(-35 98 26)"/>
+            </g>
+            <!-- Lyre arms & soundbox -->
+            <path d="M40 16 C31 20 30 38 38 46 L42 64 C48 70 72 70 78 64 L82 46 C90 38 89 20 80 16" fill="none" stroke="#2b231d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 16 C31 20 30 38 38 46 L42 64 C48 70 72 70 78 64 L82 46 C90 38 89 20 80 16" fill="none" stroke="#c78a43" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Soundbox fill -->
+            <path d="M38 45 C44 43 76 43 82 45 L79 64 C72 69 48 69 41 64 Z" fill="#c78a43" stroke="#2b231d" stroke-width="2"/>
+            <!-- Crossbar -->
+            <rect x="35" y="13" width="50" height="6" rx="3" fill="#dfa65a" stroke="#2b231d" stroke-width="2"/>
+            <!-- Strings -->
+            <g stroke="#2b231d" stroke-width="1.5">
+              <line x1="48" y1="19" x2="48" y2="54"/>
+              <line x1="54" y1="19" x2="54" y2="54"/>
+              <line x1="60" y1="19" x2="60" y2="54"/>
+              <line x1="66" y1="19" x2="66" y2="54"/>
+              <line x1="72" y1="19" x2="72" y2="54"/>
+            </g>
+            <!-- Bridge -->
+            <rect x="44" y="53" width="32" height="4" rx="1.5" fill="#8f5927" stroke="#2b231d" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="room-text">
+          <div class="room-name">ANDRON - Men's room</div>
+          <p class="room-desc">Used for banquets (symposia) only for men. Men listened to music and talked about politics</p>
+        </div>
+      </div>
+
+      <!-- 3. GYNAIKONITIS -->
+      <div class="room-row">
+        <div class="room-art">
+          <!-- Woven basket with balls of yarn -->
+          <svg viewBox="0 0 120 76" style="width: 106px;">
+            <!-- Back cream/yellow yarn ball -->
+            <circle cx="58" cy="20" r="13" fill="#eadbc2" stroke="#2b231d" stroke-width="2"/>
+            <path d="M48 16 Q58 22 68 14 M50 25 Q60 18 69 24" fill="none" stroke="#8a7a64" stroke-width="1.3"/>
+            <!-- Left crimson yarn ball -->
+            <circle cx="40" cy="27" r="14" fill="#b93342" stroke="#2b231d" stroke-width="2"/>
+            <path d="M29 22 Q40 28 51 20 M31 32 Q42 25 51 31 M36 15 Q42 26 38 38" fill="none" stroke="#6b1620" stroke-width="1.4"/>
+            <!-- Right peach-orange yarn ball -->
+            <circle cx="77" cy="27" r="14" fill="#ea8e58" stroke="#2b231d" stroke-width="2"/>
+            <path d="M66 22 Q77 28 88 21 M68 32 Q78 24 88 31 M74 15 Q80 26 76 38" fill="none" stroke="#9e4f23" stroke-width="1.4"/>
+            <!-- Basket body -->
+            <path d="M20 34 L100 34 L90 67 C88 71 32 71 30 67 Z" fill="#a67546" stroke="#2b231d" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Basket weave lines -->
+            <g stroke="#5e3d1e" stroke-width="1.6" opacity="0.75">
+              <line x1="25" y1="45" x2="95" y2="45"/>
+              <line x1="28" y1="56" x2="92" y2="56"/>
+              <line x1="36" y1="36" x2="40" y2="68"/>
+              <line x1="52" y1="36" x2="54" y2="69"/>
+              <line x1="68" y1="36" x2="66" y2="69"/>
+              <line x1="84" y1="36" x2="80" y2="68"/>
+            </g>
+            <!-- Basket top rim -->
+            <rect x="16" y="29" width="88" height="9" rx="4.5" fill="#8f5d32" stroke="#2b231d" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="room-text">
+          <div class="room-name">GYNAIKONITIS - Women's room</div>
+          <p class="room-desc">Where women worked, made clothes and stayed with their children</p>
+        </div>
+      </div>
+
+      <!-- 4. APOTHEKE -->
+      <div class="room-row">
+        <div class="room-art">
+          <!-- Terracotta jug / amphora with left handle -->
+          <svg viewBox="0 0 120 78" style="width: 102px;">
+            <!-- Handle on the left -->
+            <path d="M47 19 C28 19 26 43 40 47" fill="none" stroke="#2b231d" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M47 19 C28 19 26 43 40 47" fill="none" stroke="#9c5e24" stroke-width="3.6" stroke-linecap="round"/>
+            <!-- Jug body -->
+            <path d="M46 11 L74 11 C72 17 72 22 76 26 C87 35 89 53 78 66 C73 72 47 72 42 66 C31 53 33 35 44 26 C48 22 48 17 46 11 Z"
+                  fill="#9c5e24" stroke="#2b231d" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Subtle shading on right & highlight on left -->
+            <path d="M46 33 C40 42 40 53 46 61" fill="none" stroke="#c48342" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            <path d="M74 30 C82 39 83 52 75 63" fill="none" stroke="#6d3c12" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+            <!-- Flared rim & dark mouth -->
+            <ellipse cx="60" cy="11" rx="16" ry="5" fill="#824b18" stroke="#2b231d" stroke-width="2.2"/>
+            <ellipse cx="60" cy="11" rx="10" ry="2.6" fill="#3a210c"/>
+          </svg>
+        </div>
+        <div class="room-text">
+          <div class="room-name">APOTHEKE - Store room</div>
+          <p class="room-desc">Used to store food, wine, oil and tools</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
