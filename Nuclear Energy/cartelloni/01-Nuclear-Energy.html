@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nuclear Energy</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* The hand-made poster: a mind map. Pink burst with the title in the middle,
+     five numbered sections around it, each framed by a marker line in its own
+     colour (pink, yellow, red, light pink, blue), black handwriting with
+     highlighter in the same colour, a blue REMEMBER note under section 1. */
+  .page { font-size: 16.5px; line-height: 1.38; color: #26232a; padding: 24px 26px; }
+  .sec { position: absolute; padding: 12px 16px; border: 0 solid var(--c); border-radius: 26px; }
+  .head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
+          font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px; letter-spacing: .4px; line-height: 1.3; }
+  .num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #26232a;
+         display: grid; place-items: center; font-size: 17px; background: #fff; }
+  .mark { background: var(--m); padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  p { margin: 0 0 8px; }
+  .h { background: linear-gradient(transparent 14%, var(--m) 14%, var(--m) 90%, transparent 90%); padding: 0 2px; }
+  .flow { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .3px; margin: 6px 0 10px; }
+  .flow span { background: var(--m); padding: 1px 6px; border-radius: 3px; white-space: nowrap; line-height: 1.9; }
+  .ring { border: 2.5px solid #4aa3d8; border-radius: 40px; padding: 0 8px; }
+  .remember { position: absolute; left: 40px; top: 290px; font-family: "Fredoka", sans-serif; font-weight: 600;
+              font-size: 19px; line-height: 2; letter-spacing: .3px; }
+  .remember .b { background: #a9d6f2; padding: 0 6px; }
+  .burst { position: absolute; left: 87px; top: 440px; width: 620px; height: 250px; }
+  .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .burst .t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .burst h1 { margin: 0; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 50px; letter-spacing: 2px; color: #e4479a; }
+  .burst p { margin: 0; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 20px; letter-spacing: 3px; color: #3a3236; }
+</style></head>
+<body><div class="page">
+
+  <!-- 1: top left, pink cloud -->
+  <div class="sec" style="left: 26px; top: 24px; width: 350px; --c: #ee8fc0; --m: #f8bcd6; border-width: 3px">
+    <div class="head"><span class="num">1</span><span class="mark">WHAT IS NUCLEAR ENERGY?</span></div>
+    <p>It's <span class="h">energy</span> from the <span class="h">nucleus of an atom</span>,
+      where protons and <span class="h">neutrons</span> are held <span class="h">together</span>.</p>
+  </div>
+
+  <!-- REMEMBER, blue -->
+  <div class="remember">
+    <span class="b">REMEMBER: FISSION</span> = <span class="ring">splitting</span><br>
+    <span class="b">FUSION</span> = <span class="ring">joining</span>
+  </div>
+
+  <!-- 4: top right, yellow bracket -->
+  <div class="sec" style="left: 400px; top: 24px; width: 368px; --c: #f1c40f; --m: #fbe35a;
+       border-left-width: 4px; border-bottom-width: 4px; border-top-left-radius: 30px; border-bottom-right-radius: 0">
+    <div class="head"><span class="num">4</span><span class="mark">PROS AND CONS</span></div>
+    <p><b>PRO</b>: <span class="h">nuclear power plants produce a lot of energy</span>.</p>
+    <p><b>CONS</b>: <span class="h">fission produces</span> dangerous <span class="h">radioactive waste</span>
+      (<i>scorie</i>). Accidents can harm <span class="h">living beings</span> and the <span class="h">environment</span>.</p>
+    <p><b>EXAMPLES</b>: <span class="h">Chernobyl</span> (Ukraine <span class="h">1986</span>),
+      <span class="h">Fukushima</span> (Japan, <span class="ring" style="border-color: #f1c40f">2011</span>).</p>
+  </div>
+
+  <!-- centre: pink burst with the title -->
+  <div class="burst">
+    <svg id="burst" viewBox="0 0 620 250"></svg>
+    <div class="t"><h1>NUCLEAR ENERGY</h1><p>FISSION AND FUSION</p></div>
+  </div>
+
+  <!-- 2: bottom left, red wavy line on the right -->
+  <div class="sec" style="left: 26px; top: 740px; width: 244px; --c: #e8553a; --m: #f7a28c;
+       border-right-width: 4px; border-top-right-radius: 34px; border-bottom-right-radius: 34px; padding-left: 4px">
+    <div class="head"><span class="num">2</span><span class="mark">NUCLEAR FISSION</span></div>
+    <p>A neutron hits a uranium nucleus. It <span class="h">splits into two smaller nuclei</span> and releases energy.</p>
+    <div class="flow"><span>URANIUM NUCLEUS</span> &rarr;<br><span>2 SMALLER NUCLEI</span><br><span>+ ENERGY</span></div>
+    <p><span class="h">Nuclear power plants use this energy</span> to produce heat and electricity.</p>
+  </div>
+
+  <!-- 3: bottom centre, light pink cloud -->
+  <div class="sec" style="left: 282px; top: 740px; width: 252px; --c: #f5b3cf; --m: #f8c8dc; border-width: 3px">
+    <div class="head"><span class="num">3</span><span class="mark">NUCLEAR FUSION</span></div>
+    <p>Small nuclei <span class="h">join together</span> to form a <span class="h">larger nucleus</span> and release energy.</p>
+    <div class="flow"><span>SMALL NUCLEI</span> &rarr;<br><span>1 LARGER NUCLEUS</span><br><span>+ ENERGY</span></div>
+    <p><span class="h">Fusion happens naturally</span> in the <span class="h">Sun and stars</span>.
+      Fusion power plants are still experimental.</p>
+  </div>
+
+  <!-- 5: bottom right, blue bracket -->
+  <div class="sec" style="left: 546px; top: 740px; width: 222px; --c: #4aa3d8; --m: #a9d6f2;
+       border-left-width: 4px; border-bottom-width: 4px; border-top-left-radius: 30px; border-bottom-right-radius: 0">
+    <div class="head"><span class="num">5</span><span class="mark">NUCLEAR ENERGY IN ITALY</span></div>
+    <p>Italy has <span class="h">no operating nuclear power plants</span>.</p>
+    <p>In the <span class="h">referendums</span> of <span class="h">1987 and 2011</span>, most voters
+      <span class="h">opposed nuclear power policies</span>.</p>
+  </div>
+
+</div>
+<script>
+  // Scalloped burst: sharp tips on an ellipse, joined by inward curves.
+  (function () {
+    var W = 620, H = 250, cx = W / 2, cy = H / 2, rx = 302, ry = 118, n = 16, d = "";
+    for (var i = 0; i <= n; i++) {
+      var a = (i / n) * 2 * Math.PI - Math.PI / 2, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+      if (i === 0) { d += "M" + x.toFixed(1) + " " + y.toFixed(1); continue; }
+      var m = ((i - 0.5) / n) * 2 * Math.PI - Math.PI / 2;
+      var qx = cx + rx * 0.84 * Math.cos(m), qy = cy + ry * 0.74 * Math.sin(m);
+      d += " Q" + qx.toFixed(1) + " " + qy.toFixed(1) + " " + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    document.getElementById("burst").innerHTML =
+      '<path d="' + d + 'Z" fill="#fff" stroke="#f08cc0" stroke-width="9" stroke-linejoin="round"/>';
+  })();
+</script>
+</body></html>
