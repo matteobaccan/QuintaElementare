@@ -24,7 +24,7 @@ QuintaElementare/
 │       ├── art.js
 │       └── render.py                 cartelloni/*.html -> PNG + Cartelloni-rifatti.pdf
 ├── assets/                           immagini del README (banner e diagramma del flusso)
-└── <lezione>/                        una lezione = una cartella (es. TheUniverse/, SistemaSolare/, Greci/, spartani/, Electrical Energy/, life in ancient grece/)
+└── <lezione>/                        una lezione = una cartella (es. TheUniverse/, SistemaSolare/, Greci/, spartani/, Electrical Energy/, life in ancient grece/, Nuclear Energy/, Thermal Energy/, clothes/, piedmont/)
 ```
 
 Ogni lezione sta in una cartella con il nome dell'argomento. Dentro convivono
@@ -124,3 +124,7 @@ italiano.
 | [`spartani/`](spartani/) | Sparta ("The city of warriors": posizione, addestramento, governo oligarchico, stile di vita) e Atene ("The city of knowledge": democrazia, cittadini, educazione, cultura e Partenone) (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
 | [`Electrical Energy/`](Electrical%20Energy/) | Energia elettrica: definizione, ambra ed elettricità statica, pila di Alessandro Volta (1799), dalla centrale elettrica a casa, usi quotidiani, trasformazioni di energia, molecole/atomi/elettroni, conduttori e isolanti (1 cartellone rifatto in `cartelloni/`, sia in inglese sia tradotto in italiano) | Inglese (CLIL) + Italiano |
 | [`life in ancient grece/`](life%20in%20ancient%20grece/) | Vita nell'antica Grecia: la casa greca (`atrium`, famiglie ricche e povere, luce e sicurezza) e le stanze (`Thalamos`, `Andron`, `Gynaikonitis`, `Apotheke`) (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`Nuclear Energy/`](Nuclear%20Energy/) | Energia nucleare: che cos'è, fissione e fusione, pro e contro (scorie radioattive, Chernobyl e Fukushima), il nucleare in Italia (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`Thermal Energy/`](Thermal%20Energy/) | Energia termica: particelle e temperatura, trasferimento del calore (conduzione, convezione, irraggiamento), come funziona (fuoco, pentola, acqua), fonti naturali e artificiali (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`clothes/`](clothes/) | Antica Grecia, vestiti e teatro: abiti di uomini, donne e donne ricche (`chiton`, `himation`, `peplos`), feste teatrali, cosa insegnava il teatro, il teatro greco (`theatron`, `skene`), attori e coro (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`piedmont/`](piedmont/) | Piemonte: confini, capoluogo e posizione, territorio (catene montuose, colline, pianure), fiumi e laghi, clima, attività economiche, città, Isole Borromee, comunità linguistiche (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |

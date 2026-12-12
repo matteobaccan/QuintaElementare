@@ -1,0 +1,50 @@
+{
+  "title": "Piedmont",
+  "subject": "Geography - Class 5",
+  "accent": "#5B8DEF",
+  "layout": { "orientation": "portrait", "columns": 2 },
+  "keywords_label": "KEYWORDS TO REMEMBER",
+  "keywords": ["Turin", "north-west", "Po", "Lake Maggiore", "Monferrato", "Langhe", "tertiary sector", "Borromean Islands"],
+  "sections": [
+    { "heading": "BORDERS", "color": "#F2D21B",
+      "blocks": [
+        { "type": "text", "text": "Piedmont borders with:" },
+        { "type": "list", "items": [ "France", "Valle d'Aosta", "Switzerland", "Lombardy", "Emilia-Romagna", "Liguria" ] } ] },
+    { "heading": "CAPITAL AND POSITION", "color": "#F2D21B",
+      "blocks": [
+        { "type": "text", "text": "Capital: **Turin**" },
+        { "type": "text", "text": "Position: in the **north-west** of Italy" } ] },
+    { "heading": "THE TERRITORY", "color": "#F2D21B",
+      "blocks": [
+        { "type": "text", "text": "**Mountain ranges**: Maritime Alps, Cottian Alps, Graian Alps, Pennine Alps, Lepontine Alps, Ligurian Apennines" },
+        { "type": "text", "text": "**Hills**: Monferrato, Langhe" },
+        { "type": "text", "text": "**Plains**: Po Valley (Pianura Padana)" } ] },
+    { "heading": "RIVERS AND LAKES", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "**Main river**: Po (the longest in Italy) with many tributaries: Tanaro, Bormida, Scrivia, Dora Riparia, Dora Baltea, Sesia, Ticino",
+        "**Main lakes**: Lake Maggiore and Lake Orta" ] } ] },
+    { "heading": "CLIMATE", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "Varies by area",
+        "**Mountains**: alpine-type (cold, snowy)",
+        "**Plains**: continental (cold winters, hot summers)",
+        "**Milder**: along the shores of Lake Maggiore" ] } ] },
+    { "heading": "ECONOMIC ACTIVITIES", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "The tertiary sector employs the **most workers: tourism, scientific and technological research**",
+        "One of the **most industrialized** regions in Italy",
+        "**Agriculture** is important, especially wine and rice" ] } ] },
+    { "heading": "CITIES", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "**Turin**: the capital. From 1861 to 1864 the capital of Italy. Famous for its **palaces and monuments**, **the Egyptian Museum** and the **Mole Antonelliana**",
+        "Other cities: **Alessandria, Biella, Asti, Novara, Cuneo, Vercelli, Verbania**" ] } ] },
+    { "heading": "THE BORROMEAN ISLANDS", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "In Lake Maggiore",
+        "Owned by Borromeo Family",
+        "Main islands: **Isola Bella** (famous for its garden), **Isola Madre** (with many plants), **Isola dei Pescatori**" ] } ] },
+    { "heading": "LINGUISTIC COMMUNITIES", "color": "#F2D21B",
+      "blocks": [ { "type": "list", "items": [
+        "Some communities have their own language and culture: **Occitan, Franco-Provençal and Walser**" ] } ] }
+  ]
+}

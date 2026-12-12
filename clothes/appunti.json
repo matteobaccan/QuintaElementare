@@ -1,0 +1,50 @@
+{
+  "title": "Clothes and the Theatre",
+  "subject": "History - Class 5",
+  "accent": "#F47A1F",
+  "layout": { "orientation": "portrait", "columns": 2 },
+  "keywords_label": "KEYWORDS TO REMEMBER",
+  "keywords": ["chiton", "himation", "peplos", "theatron", "skene", "chorus", "masks"],
+  "sections": [
+    { "heading": "CLOTHES - GENERAL FEATURES", "color": "#F47A1F",
+      "blocks": [ { "type": "list", "items": [
+        "White or light-colored clothes",
+        "Made of linen or wool",
+        "Sandals" ] } ] },
+    { "heading": "MEN", "color": "#A98BE0",
+      "blocks": [ { "type": "list", "items": [
+        "Chiton: short tunic",
+        "Himation: large cloak for cold weather",
+        "Short hair" ] } ] },
+    { "heading": "WOMEN", "color": "#A98BE0",
+      "blocks": [ { "type": "list", "items": [
+        "Chiton: long tunic with decorations",
+        "Peplos: cloth fastened with pins",
+        "Veil" ] } ] },
+    { "heading": "RICH WOMEN", "color": "#A98BE0",
+      "blocks": [ { "type": "text", "text": "Colored fabrics, belts, necklaces and bracelets" } ] },
+    { "heading": "THE THEATRE - THEATRE FESTIVALS", "color": "#EAB308",
+      "blocks": [ { "type": "list", "items": [
+        "Lasted all day",
+        "Spectators brought food and cushions",
+        "Children could attend",
+        "People voted for their favorite plays" ] } ] },
+    { "heading": "WHAT DID THEATRE TEACH?", "color": "#2F3F7A",
+      "blocks": [ { "type": "list", "items": [ "Justice", "Courage", "Emotions" ] } ] },
+    { "heading": "THE GREEK THEATRE", "color": "#5CC9B0",
+      "blocks": [ { "type": "list", "items": [
+        "Theatron: semicircle for the audience",
+        "Center: actors and chorus performed",
+        "Skene: backstage" ] } ] },
+    { "heading": "ACTORS", "color": "#6CBF3C",
+      "blocks": [ { "type": "list", "items": [
+        "Only men",
+        "Played women's roles too",
+        "Masks made of wood or linen",
+        "Big mouths and eyes" ] } ] },
+    { "heading": "CHORUS", "color": "#6CBF3C",
+      "blocks": [
+        { "type": "text", "text": "A group of men who:" },
+        { "type": "list", "items": [ "sang", "danced", "commented on the story" ] } ] }
+  ]
+}

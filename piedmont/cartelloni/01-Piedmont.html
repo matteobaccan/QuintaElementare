@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>01 - Piedmont</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 34px 24px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    /* ---- title: two blue highlighter strokes ---- */
+    .top { text-align: center; }
+    .top span {
+      display: inline-block;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      border-radius: 8px;
+      background: #8fb0ee;
+    }
+    .top .t1 { font-size: 36px; letter-spacing: 3px; padding: 0 34px 2px; }
+    .top .t2 { font-size: 23px; letter-spacing: 1px; padding: 0 22px 1px; margin-top: 5px; }
+
+    /* ---- headings over a yellow highlighter stroke ---- */
+    .head {
+      display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing: .8px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: #eef25a;
+      line-height: 1.5;
+    }
+    /* orange and magenta strokes over the sub-headings */
+    .sub, .mg {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      letter-spacing: .5px;
+      padding: 0 6px;
+      border-radius: 5px;
+    }
+    .sub { background: #ffb98a; }
+    .mg  { background: #f58ccb; }
+
+    .u  { text-decoration: underline; text-decoration-color: #e0249a; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .po { text-decoration: underline; text-decoration-color: #f5a3a0; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .circ { display: inline-block; padding: 0 12px 1px; border: 3.5px solid #e0249a; border-radius: 50%; font-weight: 700; }
+
+    ul { padding-left: 22px; margin-top: 5px; }
+    li { margin-bottom: 3px; }
+    li::marker { color: #f58a3c; font-size: 1.3em; }
+    p { margin: 5px 0 0; }
+
+    .cols { display: flex; gap: 30px; }
+    .cols > div { flex: 1; }
+    .cols.three { gap: 22px; }
+    .cols.three .head { font-size: 20px; padding: 0 9px; }
+    .cols.three ul { margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span class="t1">PIEDMONT</span><br>
+    <span class="t2">Italy</span>
+  </div>
+
+  <div class="cols">
+    <div>
+      <span class="head">BORDERS</span>
+      <p>Piedmont borders with:</p>
+      <ul>
+        <li>France</li>
+        <li>Valle d'Aosta</li>
+        <li>Switzerland</li>
+        <li>Lombardy</li>
+        <li>Emilia-Romagna</li>
+        <li>Liguria</li>
+      </ul>
+    </div>
+    <div style="padding-top: 78px">
+      <p><span class="head">CAPITAL:</span> <span class="circ">Turin</span></p>
+      <p style="margin-top: 10px"><span class="head">POSITION:</span> in the <span class="u">north-west</span> of Italy</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <span class="head">THE TERRITORY</span>
+      <p><span class="sub">MOUNTAIN RANGES</span>: <span class="po">Maritime Alps, Cottian Alps, Graian Alps, Pennine Alps, Lepontine Alps, Ligurian Apennines</span></p>
+      <p><span class="sub">HILLS</span>: Monferrato, Langhe</p>
+      <p><span class="sub">PLAINS</span>: Po Valley (Pianura Padana)</p>
+    </div>
+    <div>
+      <span class="head">RIVERS AND LAKES</span>
+      <ul>
+        <li><span class="mg">Main river</span>: Po (the longest in Italy) with many tributaries: <span class="po">Tanaro, Bormida, Scrivia, Dora Riparia, Dora Baltea, Sesia, Ticino</span></li>
+        <li><span class="mg">Main lakes</span>: Lake Maggiore and Lake Orta</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <span class="head">CLIMATE</span>
+      <ul>
+        <li>Varies by area</li>
+        <li><span class="po">mountains</span>: alpine-type (cold, snowy)</li>
+        <li><span class="po">plains</span>: continental (cold winters, hot summers)</li>
+        <li><span class="po">milder</span>: along the shores of Lake Maggiore</li>
+      </ul>
+    </div>
+    <div>
+      <span class="head">ECONOMIC ACTIVITIES</span>
+      <ul>
+        <li>The tertiary sector employs the <span class="po">most workers: tourism, scientific and technological research</span></li>
+        <li>One of the <span class="po">most industrialized</span> regions in Italy</li>
+        <li><span class="po">Agriculture</span> is important, especially wine and rice</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cols three">
+    <div style="flex: 1.35">
+      <span class="head">CITIES</span>
+      <ul>
+        <li><span class="circ">Turin</span>: the capital. From 1861 to 1864 the capital of Italy. Famous for its <span class="u">palaces and monuments</span>, <span class="u">the Egyptian Museum</span> and the <span class="u">Mole Antonelliana</span></li>
+        <li>Other cities: <span class="u">Alessandria, Biella, Asti, Novara, Cuneo, Vercelli, Verbania</span></li>
+      </ul>
+    </div>
+    <div>
+      <div style="text-align:center"><span class="head">THE BORROMEAN<br>ISLANDS</span></div>
+      <ul>
+        <li>In Lake Maggiore</li>
+        <li>Owned by Borromeo Family</li>
+        <li>Main islands:<br>
+          <span class="u">Isola Bella</span> (famous for its garden)<br>
+          <span class="u">Isola Madre</span> (with many plants)<br>
+          <span class="u">Isola dei Pescatori</span></li>
+      </ul>
+    </div>
+    <div>
+      <div style="text-align:center"><span class="head">LINGUISTIC<br>COMMUNITIES</span></div>
+      <ul>
+        <li>Some communities have their own language and culture: <span class="po">Occitan, Franco-Provençal and Walser</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

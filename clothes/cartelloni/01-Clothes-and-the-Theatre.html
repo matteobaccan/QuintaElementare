@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>01 - Clothes and the Theatre</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 40px 26px;
+      font-size: 19.5px;
+      line-height: 1.27;
+    }
+
+    /* ---- wavy outlined titles (CLOTHES orange, THE THEATRE yellow) ---- */
+    .wavy {
+      position: relative;
+      width: 400px;
+      height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      letter-spacing: 2px;
+    }
+    .wavy svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .wavy span { position: relative; }
+
+    /* ---- headings written over a highlighter stroke ---- */
+    .head {
+      display: inline-block;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: .8px;
+      padding: 0 14px;
+      border-radius: 6px;
+      background: linear-gradient(transparent 14%, var(--h) 14%, var(--h) 88%, transparent 88%);
+    }
+    .orange { --h: #ffa35c; --c: #f47a1f; }
+    .purple { --h: #c3aef0; --c: #a98be0; }
+    .yellow { --h: #f7cf3a; --c: #eab308; }
+    .navy   { --h: #2f3f7a; --c: #2f3f7a; }
+    .mint   { --h: #9fe0cf; --c: #5cc9b0; }
+    .green  { --c: #6cbf3c; }
+    .head.navy { color: #fff; text-align: center; line-height: 1.2; padding: 2px 16px 3px; background: var(--h); }
+
+    /* green ovals around ACTORS and CHORUS */
+    .oval {
+      display: inline-block;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: .8px;
+      padding: 1px 24px 2px;
+      border: 5px solid #6cbf3c;
+      border-radius: 50%;
+    }
+    .oval.full { background: #cdeab5; }
+
+    ul { padding-left: 24px; margin-top: 6px; }
+    li { margin-bottom: 2px; }
+    li::marker { color: var(--c); font-size: 1.25em; }
+
+    .cols { display: flex; gap: 30px; }
+    .cols > div { flex: 1; }
+    .center { text-align: center; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= CLOTHES ================= -->
+  <div class="wavy">
+    <svg viewBox="0 0 400 84" preserveAspectRatio="none"><path d="M14 42 L40 12 Q120 24 200 6 Q280 24 360 12 L386 42 L360 72 Q280 60 200 78 Q120 60 40 72 Z"
+      fill="none" stroke="#f47a1f" stroke-width="6" stroke-linejoin="round"/></svg>
+    <span>CLOTHES</span>
+  </div>
+
+  <div class="orange">
+    <div class="center"><span class="head">General Features</span></div>
+    <ul style="margin-left: 70px; margin-top: 10px">
+      <li>White or light-colored clothes</li>
+      <li>Made of linen or wool</li>
+      <li>Sandals</li>
+    </ul>
+  </div>
+
+  <div class="cols purple">
+    <div>
+      <span class="head">MEN</span>
+      <ul>
+        <li>Chiton:<br>short tunic</li>
+        <li>Himation:<br>large cloak for cold weather</li>
+        <li>Short hair</li>
+      </ul>
+    </div>
+    <div>
+      <span class="head">WOMEN</span>
+      <ul>
+        <li>Chiton: long tunic with decorations</li>
+        <li>Peplos: cloth fastened with pins</li>
+        <li>Veil</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="purple" style="padding-left: 20px">
+    <span class="head">RICH WOMEN</span>: colored fabrics, belts, necklaces and bracelets
+  </div>
+
+  <!-- ================= THE THEATRE ================= -->
+  <div class="wavy" style="width: 500px">
+    <svg viewBox="0 0 460 84" preserveAspectRatio="none"><path d="M14 42 L44 12 Q140 24 230 6 Q320 24 416 12 L446 42 L416 72 Q320 60 230 78 Q140 60 44 72 Z"
+      fill="none" stroke="#eab308" stroke-width="6" stroke-linejoin="round"/></svg>
+    <span>THE THEATRE</span>
+  </div>
+
+  <div class="cols">
+    <div class="yellow">
+      <span class="head">THEATRE FESTIVALS</span>
+      <ul>
+        <li>Lasted all day</li>
+        <li>Spectators brought food and cushions</li>
+        <li>Children could attend</li>
+        <li>People voted for their favorite plays</li>
+      </ul>
+    </div>
+    <div>
+      <div class="navy">
+        <div class="center"><span class="head navy">WHAT DID THEATRE<br>TEACH?</span></div>
+        <ul style="margin-left: 60px">
+          <li>JUSTICE</li>
+          <li>COURAGE</li>
+          <li>EMOTIONS</li>
+        </ul>
+      </div>
+      <div class="mint" style="margin-top: 14px">
+        <span class="head">THE GREEK THEATRE</span>
+        <ul>
+          <li>Theatron: semicircle for the audience</li>
+          <li>Center: actors and chorus performed</li>
+          <li>Skene: backstage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols green">
+    <div>
+      <span class="oval">ACTORS</span>
+      <ul>
+        <li>Only men</li>
+        <li>Played women's roles too</li>
+        <li>Masks made of wood or linen</li>
+        <li>Big mouths and eyes</li>
+      </ul>
+    </div>
+    <div>
+      <span class="oval full">CHORUS</span>
+      <p style="margin-top: 6px">A group of men who:</p>
+      <ul style="margin-top: 0">
+        <li>sang</li>
+        <li>danced</li>
+        <li>commented on the story</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
