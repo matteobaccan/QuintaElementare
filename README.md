@@ -24,7 +24,7 @@ QuintaElementare/
 │       ├── art.js
 │       └── render.py                 cartelloni/*.html -> PNG + Cartelloni-rifatti.pdf
 ├── assets/                           immagini del README (banner e diagramma del flusso)
-└── <lezione>/                        una lezione = una cartella (es. TheUniverse/, SistemaSolare/, Greci/, spartani/, Electrical Energy/, life in ancient grece/, Nuclear Energy/, Thermal Energy/, clothes/, piedmont/)
+└── <lezione>/                        una lezione = una cartella (es. TheUniverse/, SistemaSolare/, Greci/, spartani/, Electrical Energy/, life in ancient grece/, Nuclear Energy/, Thermal Energy/, clothes/, piedmont/, light/, aosta valley/)
 ```
 
 Ogni lezione sta in una cartella con il nome dell'argomento. Dentro convivono
@@ -128,3 +128,5 @@ italiano.
 | [`Thermal Energy/`](Thermal%20Energy/) | Energia termica: particelle e temperatura, trasferimento del calore (conduzione, convezione, irraggiamento), come funziona (fuoco, pentola, acqua), fonti naturali e artificiali (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
 | [`clothes/`](clothes/) | Antica Grecia, vestiti e teatro: abiti di uomini, donne e donne ricche (`chiton`, `himation`, `peplos`), feste teatrali, cosa insegnava il teatro, il teatro greco (`theatron`, `skene`), attori e coro (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
 | [`piedmont/`](piedmont/) | Piemonte: confini, capoluogo e posizione, territorio (catene montuose, colline, pianure), fiumi e laghi, clima, attività economiche, città, Isole Borromee, comunità linguistiche (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`light/`](light/) | La luce: che cos'è, luce e occhi, come viaggia (onde elettromagnetiche), fotoni, fonti di luce, oggetti illuminati, i sette colori della luce bianca (arcobaleno e prisma), colore degli oggetti (riflessione e assorbimento), bianco e nero (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
+| [`aosta valley/`](aosta%20valley/) | Valle d'Aosta: posizione e confini, territorio e clima (Monte Bianco, Cervino), economia, cultura e tradizioni (`Patois`, `Batailles de Reines`, Fiera di Sant'Orso), piatti tipici (fonduta, carbonade), Parco Nazionale del Gran Paradiso (1 cartellone rifatto in `cartelloni/`) | Inglese (CLIL) |
