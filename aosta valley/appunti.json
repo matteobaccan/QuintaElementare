@@ -1,0 +1,26 @@
+{
+  "title": "Aosta Valley",
+  "subject": "Geography - Class 5",
+  "accent": "#BCD9A4",
+  "layout": { "orientation": "portrait", "columns": 2 },
+  "keywords_label": "TO REMEMBER",
+  "keywords": ["Alps", "mountains", "tourism", "traditions", "Fontina cheese", "Gran Paradiso Park"],
+  "sections": [
+    { "heading": "AOSTA VALLEY", "color": "#BCD9A4",
+      "blocks": [ { "type": "text", "text": "A small Alpine region" } ] },
+    { "heading": "LOCATION", "color": "#FFE45C",
+      "blocks": [ { "type": "list", "items": ["In northern Italy, in the Alps", "Borders with Switzerland, France and Piedmont", "Capital city: Aosta"] } ] },
+    { "heading": "LAND AND CLIMATE", "color": "#FFE45C",
+      "blocks": [ { "type": "list", "items": ["Small region and few people", "High mountains, like Mont Blanc and Matterhorn", "Cold climate, with snow for much of the year"] } ] },
+    { "heading": "ECONOMY", "color": "#FFE45C",
+      "blocks": [ { "type": "list", "items": ["Tourism: skiing in winter, hiking in summer", "Agriculture: apples, potatoes and barley", "Farming: cattle and cheese production", "Small industries and wooden crafts"] } ] },
+    { "heading": "CULTURE & TRADITIONS", "color": "#BCD9A4",
+      "blocks": [ { "type": "list", "items": ["Mixed culture: people speak Italian, French and Patois (local dialect)", "Batailles de Reines: traditional cow contest", "Fiera di Sant'Orso: a fair with wooden crafts and textiles"] } ] },
+    { "heading": "TYPICAL FOOD", "color": "#9CC9EE",
+      "blocks": [ { "type": "list", "items": ["Fonduta Valdostana: melted Fontina cheese", "Carbonade: a rich beef stew cooked in red wine"] } ] },
+    { "heading": "GRAN PARADISO NATIONAL PARK", "color": "#2FAA55",
+      "blocks": [ { "type": "list", "items": ["One of the most beautiful places in the region", "You can see wild animals like ibex, marmots and eagles", "There are mountain lakes and walking trails."] } ] },
+    { "heading": "TO REMEMBER", "color": "#FFE45C",
+      "blocks": [ { "type": "text", "text": "Aosta Valley = Alps + Mountains + Tourism + Traditions + Fontina cheese + Gran Paradiso Park." } ] }
+  ]
+}
